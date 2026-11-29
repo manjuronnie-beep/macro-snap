@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
+  <title>Macro Snap</title>
+  <link rel="manifest" href="manifest.json">
+</head>
+<body style="margin:0;background:#0f172a;color:#f8fafc;">
+<div style="background:#0f172a;color:#f8fafc;padding:16px;font-family:sans-serif;max-width:480px;margin:auto;">
+  <h2 style="margin-top:0;display:flex;justify-content:space-between;align-items:center;">
+    <span>Macro Snap</span>
+    <div>
+      <button type="button" id="food-btn" style="background:#334155;color:#fff;border:none;padding:6px 10px;border-radius:6px;margin-right:4px;">+ Food</button>
+      <button type="button" id="reset-btn" style="background:#334155;color:#fff;border:none;padding:6px 10px;border-radius:6px;">Reset</button>
+    </div>
+  </h2>
+
+  <div id="custom-box" style="display:none;background:#1e293b;padding:10px;border-radius:8px;margin-bottom:10px;">
+    <input id="c-name" placeholder="Food name (e.g. ragi)" style="width:100%;padding:8px;margin-bottom:6px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;box-sizing:border-box;">
+    <select id="c-unit" style="width:100%;padding:8px;margin-bottom:6px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;">
+      <option value="piece">Per 1 Piece / Serving</option>
+      <option value="100g">Per 100g / 100ml</option>
+    </select>
+    <div style="display:flex;gap:6px;margin-bottom:6px;">
+      <input id="c-p" type="number" step="0.1" placeholder="Protein" style="width:33%;padding:8px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;">
+      <input id="c-c" type="number" step="0.1" placeholder="Carbs" style="width:33%;padding:8px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;">
+      <input id="c-f" type="number" step="0.1" placeholder="Fat" style="width:33%;padding:8px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;">
+    </div>
+    <button type="button" id="save-food" style="width:100%;padding:8px;background:#10b981;color:#052e16;font-weight:bold;border:none;border-radius:6px;">Save Custom Food</button>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#1e293b;padding:12px;border-radius:10px;text-align:center;margin-bottom:12px;">
+    <div><div id="t-cal" style="font-weight:bold;color:#10b981;font-size:1.1rem;">0</div><small>Kcal / 1850</small></div>
+    <div><div id="t-pro" style="font-weight:bold;color:#10b981;font-size:1.1rem;">0g</div><small>Pro / 130g</small></div>
+    <div><div id="t-carb" style="font-weight:bold;color:#10b981;font-size:1.1rem;">0g</div><small>Carb / 195g</small></div>
+    <div><div id="t-fat" style="font-weight:bold;color:#10b981;font-size:1.1rem;">0g</div><small>Fat / 60g</small></div>
+  </div>
+
+  <textarea id="food-in" rows="3" placeholder="e.g., 1 egg, 6 egg whites, 1.5 chapatis, 150g chicken breast" style="width:100%;padding:10px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#fff;box-sizing:border-box;font-size:1rem;"></textarea>
+  <button type="button" id="add-btn" style="width:100%;margin-top:8px;padding:12px;background:#10b981;color:#052e16;font-weight:bold;border:none;border-radius:8px;font-size:1rem;">Calculate & Log</button>
+  <div id="status" style="color:#f59e0b;font-size:0.85rem;margin-top:8px;min-height:18px;"></div>
+  <div id="list" style="margin-top:10px;"></div>
+</div>
+
+<script>
+(function() {
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("./sw.js").catch(function(){});
+  }
+
+  var DB = {
+    "egg white": { unit: "piece", cal: 17, p: 3.6, c: 0.2, f: 0.1 },
+    "whole egg": { unit: "piece", cal: 72, p: 6.3, c: 0.4, f: 5.0 },
+    "egg": { unit: "piece", cal: 72, p: 6.3, c: 0.4, f: 5.0 },
+    "roti": { unit: "piece", cal: 104, p: 3, c: 22, f: 0.4 },
+    "chapati": { unit: "piece", cal: 104, p: 3, c: 22, f: 0.4 },
+    "pea protein": { unit: "piece", cal: 120, p: 25, c: 2, f: 1.5 },
+    "whey": { unit: "piece", cal: 120, p: 24, c: 3, f: 1.5 },
+    "idli": { unit: "piece", cal: 58, p: 2, c: 12, f: 0.4 },
+    "dosa": { unit: "piece", cal: 168, p: 4, c: 29, f: 3.7 },
+    "dal": { unit: "piece", cal: 150, p: 8, c: 22, f: 3 },
+    "chaas": { unit: "piece", cal: 45, p: 2, c: 4, f: 2 },
+    "banana": { unit: "piece", cal: 105, p: 1.3, c: 27, f: 0.4 },
+    "chicken breast": { unit: "100g", cal: 165, p: 31, c: 0, f: 3.6 },
+    "paneer": { unit: "100g", cal: 265, p: 18, c: 3.5, f: 20 },
+    "soya chunks": { unit: "100g", cal: 345, p: 52, c: 33, f: 0.5 },
+    "rice": { unit: "100g", cal: 130, p: 2.7, c: 28, f: 0.3 },
+    "oats": { unit: "100g", cal: 389, p: 16.9, c: 66, f: 6.9 },
+    "curd": { unit: "100g", cal: 60, p: 3.1, c: 4.7, f: 3.3 },
+    "milk": { unit: "100g", cal: 62, p: 3.2, c: 4.8, f: 3.3 }
+  };
+
+  var items = [];
+  try {
+    var savedCustom = JSON.parse(localStorage.getItem("ms_custom") || "{}");
+    for (var k in savedCustom) { DB[k] = savedCustom[k]; }
+    items = JSON.parse(localStorage.getItem("ms_items") || "[]");
+  } catch (e) {}
+
+  function getQty(str) {
+    var isGrams = /\d+(\.\d+)?\s*(g|gm|gms|gram|grams|ml)\b/.test(str);
+    if (/\bhalf\b|\b1\/2\b/.test(str)) return { qty: 0.5, isGrams: false };
+    var numStr = "";
+    var started = false;
+    for (var i = 0; i < str.length; i++) {
+      var ch = str.charAt(i);
+      if ((ch >= "0" && ch <= "9") || (ch === "." && started)) {
+        numStr += ch;
+        started = true;
+      } else if (started) {
+        break;
+      }
+    }
+    var n = parseFloat(numStr);
+    return { qty: (!isNaN(n) && n > 0) ? n : 1, isGrams: isGrams };
+  }
+
+  function render() {
+    try { localStorage.setItem("ms_items", JSON.stringify(items)); } catch (e) {}
+    var cal = 0, p = 0, c = 0, f = 0;
+    var listEl = document.getElementById("list");
+    listEl.innerHTML = "";
+
+    items.forEach(function(it, idx) {
+      cal += it.cal; p += it.p; c += it.c; f += it.f;
+      var row = document.createElement("div");
+      row.style.cssText = "background:#1e293b;padding:10px;border-radius:8px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;";
+      row.innerHTML = '<div><strong style="text-transform:capitalize;">' + it.name + '</strong><div style="font-size:0.8rem;color:#94a3b8;">' + it.cal + ' kcal | P:' + it.p + 'g | C:' + it.c + 'g | F:' + it.f + 'g</div></div>';
+      var del = document.createElement("button");
+      del.type = "button";
+      del.textContent = "X";
+      del.style.cssText = "background:none;border:none;color:#ef4444;font-size:1rem;font-weight:bold;cursor:pointer;";
+      del.onclick = function() { items.splice(idx, 1); render(); };
+      row.appendChild(del);
+      listEl.appendChild(row);
+    });
+
+    document.getElementById("t-cal").textContent = Math.round(cal);
+    document.getElementById("t-pro").textContent = Math.round(p) + "g";
+    document.getElementById("t-carb").textContent = Math.round(c) + "g";
+    document.getElementById("t-fat").textContent = Math.round(f) + "g";
+  }
+
+  document.getElementById("add-btn").addEventListener("click", function() {
+    var status = document.getElementById("status");
+    status.textContent = "";
+    var input = document.getElementById("food-in");
+    var raw = input.value.trim().toLowerCase();
+    if (!raw) {
+      status.textContent = "Type a food first (e.g., 1 egg).";
+      return;
+    }
+
+    var keys = Object.keys(DB).sort(function(a, b) { return b.length - a.length; });
+    var parts = raw.split(/,|\band\b|\+|&/);
+    var found = 0;
+
+    parts.forEach(function(part) {
+      var clean = part.trim();
+      if (!clean) return;
+      var parsed = getQty(clean);
+      var qty = parsed.qty;
+      var isGrams = parsed.isGrams;
+
+      for (var k = 0; k < keys.length; k++) {
+        var key = keys.slice(k, k + 1).toString();
+        if (clean.indexOf(key) !== -1) {
+          var food = DB[key];
+          var mult = qty;
+          var label = qty + " x " + key;
+          if (food.unit === "100g") {
+            var g = isGrams ? qty : qty * 100;
+            mult = g / 100;
+            label = g + "g " + key;
+          }
+          items.unshift({
+            name: label,
+            cal: Math.round(food.cal * mult),
+            p: Number((food.p * mult).toFixed(1)),
+            c: Number((food.c * mult).toFixed(1)),
+            f: Number((food.f * mult).toFixed(1))
+          });
+          found++;
+          break;
+        }
+      }
+    });
+
+    if (!found) {
+      status.textContent = "Food not in list yet. Tap '+ Food' above!";
+      return;
+    }
+    input.value = "";
+    render();
+  });
+
+  document.getElementById("food-btn").addEventListener("click", function() {
+    var box = document.getElementById("custom-box");
+    box.style.display = box.style.display === "none" ? "block" : "none";
+  });
+
+  document.getElementById("save-food").addEventListener("click", function() {
+    var name = document.getElementById("c-name").value.trim().toLowerCase();
+    var unit = document.getElementById("c-unit").value;
+    var p = parseFloat(document.getElementById("c-p").value) || 0;
+    var c = parseFloat(document.getElementById("c-c").value) || 0;
+    var f = parseFloat(document.getElementById("c-f").value) || 0;
+    if (!name) return;
+    var entry = { unit: unit, cal: Math.round(p * 4 + c * 4 + f * 9), p: p, c: c, f: f };
+    DB[name] = entry;
+    try {
+      var saved = JSON.parse(localStorage.getItem("ms_custom") || "{}");
+      saved[name] = entry;
+      localStorage.setItem("ms_custom", JSON.stringify(saved));
+    } catch (e) {}
+    document.getElementById("c-name").value = "";
+    document.getElementById("c-p").value = "";
+    document.getElementById("c-c").value = "";
+    document.getElementById("c-f").value = "";
+    document.getElementById("custom-box").style.display = "none";
+    document.getElementById("status").textContent = "Saved " + name + "!";
+  });
+
+  
