@@ -1,14 +1,15 @@
 {
   "name": "Macro Snap",
   "short_name": "Macro Snap",
-  "start_url": "./",
-  "scope": "./",
+  "description": "Instant Macro and Calorie Tracker",
+  "start_url": "https://github.io",
+  "scope": "https://github.io",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#0f172a",
   "icons": [
     {
-      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAgAAAAIAAQMAAADOtka5AAAAA1BMVEUQucG52k2rAAAAOElEQVR42u3BMQEAAADCoPVPbQ0PoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADgZ04AAQ55H7kAAAAASUVORK5CYII=",
+      "src": "https://githubusercontent.com",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
