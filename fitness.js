@@ -69,53 +69,88 @@ woHead.style.cssText = "display:flex;justify-content:space-between;" +
 woHead.innerHTML = '<b style="color:#e6c78c;font-size:0.9rem">' +
   'Workout & Cardio</b>';
 var woSel = document.createElement("select");
-woSel.style.cssText = "padding:6px 10px;font-size:0.75rem;border-radius:99px";
-[["fb","2-3x/Wk: Full Body"],
- ["up","Daily: Upper Body"],
- ["lw","Daily: Lower + Core"],
- ["cd","Cardio & Conditioning"]].forEach(function(o) {
+woSel.style.cssText = "padding:6px 10px;font-size:0.74rem;border-radius:99px";
+[["cl","Mon/Thu: Chest & Lats"],
+ ["bt","Tue/Fri: Arms & Forearms"],
+ ["sl","Wed/Sat: Shoulders, Traps & Legs"],
+ ["fb","2-3x/Wk: Full Body"],
+ ["cd","Sun / Cardio & Core"]].forEach(function(o) {
   var op = document.createElement("option");
   op.value = o.shift(); op.textContent = o.pop();
-    woSel.appendChild(op);
+  woSel.appendChild(op);
 });
 woHead.appendChild(woSel);
 fitCard.appendChild(woHead);
 
 var woList = document.createElement("div");
 fitCard.appendChild(woList);
+
+var wk = Math.floor(Date.now() / 604800000) % 2;
+var day = new Date().getDay();
+woSel.value = (day===1||day===4) ? "cl" :
+  (day===2||day===5) ? "bt" : (day===3||day===6) ? "sl" : "cd";
 var PLANS = {
+  cl: wk === 0 ? [
+    "Flat Barbell Bench Press — 4 sets x 8-10 reps (90s)",
+    "Incline Dumbbell Press — 3 sets x 10 reps (75s)",
+    "Cable Chest Flyes — 3 sets x 12-15 reps (60s)",
+    "Wide-Grip Lat Pulldown — 4 sets x 10-12 reps (75s)",
+    "One-Arm Dumbbell Row — 3 sets x 10 reps/side (75s)",
+    "Straight-Arm Lat Pushdown — 3 sets x 12-15 reps (60s)"
+  ] : [
+    "Incline Barbell Press — 4 sets x 8-10 reps (90s)",
+    "Flat Dumbbell Press — 3 sets x 10 reps (75s)",
+    "Pec Deck Machine Fly — 3 sets x 12-15 reps (60s)",
+    "Pull-Ups or Assisted Pull-Ups — 4 sets x 8-10 reps (90s)",
+    "Seated Cable V-Bar Row — 3 sets x 10-12 reps (75s)",
+    "Dumbbell Pullover — 3 sets x 12 reps (60s)"
+  ],
+  bt: wk === 0 ? [
+    "Barbell or EZ-Bar Bicep Curl — 4 sets x 10 reps (60s)",
+    "Incline Dumbbell Curl — 3 sets x 10-12 reps (60s)",
+    "Cable Rope Tricep Pushdown — 4 sets x 10-12 reps (60s)",
+    "Overhead Dumbbell Tricep Ext — 3 sets x 10-12 reps (60s)",
+    "Dumbbell Hammer Curls — 3 sets x 12 reps (60s)",
+    "Barbell Wrist Curls (Forearms) — 3 sets x 15-20 reps (45s)"
+  ] : [
+    "Dumbbell Alternating Curl — 4 sets x 10 reps/arm (60s)",
+    "Preacher or Concentration Curl — 3 sets x 12 reps (60s)",
+    "Close-Grip Bench or Dips — 4 sets x 8-10 reps (75s)",
+    "Skull Crushers (EZ-Bar) — 3 sets x 10-12 reps (60s)",
+    "Reverse Barbell Curl (Forearms) — 3 sets x 12-15 reps (45s)",
+    "Heavy Dumbbell Farmer's Walk — 3 rounds x 40 sec (60s)"
+  ],
+  sl: wk === 0 ? [
+    "Seated Dumbbell Overhead Press — 4 sets x 8-10 reps (90s)",
+    "Dumbbell Lateral Raises — 4 sets x 12-15 reps (60s)",
+    "Barbell Shrugs (Traps) — 4 sets x 12 reps (60s)",
+    "Barbell Back Squat — 4 sets x 8-10 reps (90s)",
+    "Romanian Deadlift (Hamstrings) — 3 sets x 10 reps (90s)",
+    "Standing Calf Raises — 3 sets x 15 reps (45s)"
+  ] : [
+    "Standing Barbell Overhead Press — 4 sets x 8-10 reps (90s)",
+    "Cable Lateral Raises + Face Pulls — 3 sets x 15 reps (60s)",
+    "Dumbbell Shrugs (2s hold at top) — 4 sets x 12-15 reps (60s)",
+    "Leg Press + Walking Lunges — 4 sets x 10-12 reps (90s)",
+    "Seated or Lying Leg Curl — 3 sets x 12 reps (75s)",
+    "Seated Calf Raises — 3 sets x 15-20 reps (45s)"
+  ],
   fb: [
-    "Goblet or Barbell Squats — 3 sets x 8-10 reps (90s rest)",
-    "Flat Dumbbell/Barbell Press — 3 sets x 8-10 reps (90s rest)",
-    "Lat Pulldown or Assisted Pull-Ups — 3 sets x 10-12 reps (75s)",
-    "Seated Dumbbell Overhead Press — 3 sets x 10 reps (75s rest)",
-    "Romanian Deadlift (RDL) — 3 sets x 10 reps (90s rest)",
-    "Forearm Plank — 3 rounds x 40-60 sec (45s rest)"
-  ],
-  up: [
-    "Incline Dumbbell Press — 4 sets x 8-10 reps (90s rest)",
-    "Seated Cable Row — 4 sets x 10-12 reps (75s rest)",
-    "Dumbbell Lateral Raises — 3 sets x 12-15 reps (60s rest)",
-    "Cable Tricep Pushdowns — 3 sets x 12 reps (60s rest)",
-    "Dumbbell Bicep Curls — 3 sets x 12 reps (60s rest)"
-  ],
-  lw: [
-    "Barbell Back Squat or Leg Press — 4 sets x 8-10 reps (90s)",
-    "Hamstring Leg Curl — 3 sets x 12 reps (75s rest)",
-    "Walking Lunges — 3 sets x 10 reps/leg (75s rest)",
-    "Standing Calf Raises — 3 sets x 15 reps (45s rest)",
-    "Hanging Knee Raises or Crunches — 3 sets x 15 reps (45s)"
+    "Goblet or Barbell Squats — 3 sets x 8-10 reps (90s)",
+    "Flat Dumbbell/Barbell Press — 3 sets x 8-10 reps (90s)",
+    "Lat Pulldown — 3 sets x 10-12 reps (75s)",
+    "Overhead Press + Dumbbell Shrugs — 3 sets x 10 reps (75s)",
+    "Romanian Deadlift (RDL) — 3 sets x 10 reps (90s)"
   ],
   cd: [
     "Incline Treadmill Brisk Walk — 25-35 min (Zone 2 pace)",
-    "Stationary Bike or Elliptical — 20 min steady moderate",
-    "HIIT Finisher — 8 rounds: 30s fast sprint / 60s easy walk",
-    "Post-Workout Mobility & Stretch — 5 min hips & hamstrings"
+    "HIIT Finisher — 8 rounds: 30s sprint / 60s walk",
+    "Forearm Plank + Hanging Knee Raises — 3 sets (45s)"
   ]
 };
 
 function drawWorkout() {
-  var list = PLANS[woSel.value] || PLANS.fb;
+  var list = PLANS[woSel.value] || PLANS.cl;
   woList.innerHTML = "";
   list.forEach(function(txt) {
     var row = document.createElement("label");
@@ -131,8 +166,7 @@ function drawWorkout() {
     };
     var sp = document.createElement("span");
     sp.textContent = txt;
-    row.appendChild(cb);
-    row.appendChild(sp);
+    row.appendChild(cb); row.appendChild(sp);
     woList.appendChild(row);
   });
 }
