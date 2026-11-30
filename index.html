@@ -12,12 +12,42 @@
   <h2 style="margin-top:0;display:flex;justify-content:space-between;align-items:center;">
     <span>Macro Snap</span>
     <div>
+      <button type="button" id="goals-btn" style="background:#334155;color:#fff;border:none;padding:6px 10px;border-radius:6px;margin-right:4px;">Goals</button>
       <button type="button" id="food-btn" style="background:#334155;color:#fff;border:none;padding:6px 10px;border-radius:6px;margin-right:4px;">+ Food</button>
       <button type="button" id="reset-btn" style="background:#334155;color:#fff;border:none;padding:6px 10px;border-radius:6px;">Reset</button>
     </div>
   </h2>
 
-  <div id="custom-box" style="display:none;background:#1e293b;padding:10px;border-radius:8px;margin-bottom:10px;">
+  <div id="goals-box" style="display:none;background:#1e293b;padding:12px;border-radius:8px;margin-bottom:10px;border:1px solid #334155;">
+    <div style="font-weight:bold;margin-bottom:8px;font-size:0.9rem;">Personalize Daily Targets</div>
+    <div style="display:flex;gap:6px;margin-bottom:6px;">
+      <select id="p-gender" style="width:50%;padding:8px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;">
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+      </select>
+      <input id="p-age" type="number" placeholder="Age (yrs)" style="width:50%;padding:8px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;box-sizing:border-box;">
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:6px;">
+      <input id="p-height" type="number" placeholder="Height (cm)" style="width:50%;padding:8px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;box-sizing:border-box;">
+      <input id="p-weight" type="number" step="0.1" placeholder="Weight (kg)" style="width:50%;padding:8px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;box-sizing:border-box;">
+    </div>
+    <div style="display:flex;gap:6px;margin-bottom:8px;">
+      <select id="p-act" style="width:50%;padding:8px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;">
+        <option value="1.2">Sedentary (Desk job)</option>
+        <option value="1.375">Light Exercise (1-3d/wk)</option>
+        <option value="1.55" selected>Moderate (3-5d/wk)</option>
+        <option value="1.725">Heavy Exercise (6-7d/wk)</option>
+      </select>
+      <select id="p-goal" style="width:50%;padding:8px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;">
+        <option value="loss">Fat Loss (-500 kcal)</option>
+        <option value="maintain">Maintain Weight</option>
+        <option value="gain">Muscle Gain (+300 kcal)</option>
+      </select>
+    </div>
+    <button type="button" id="calc-goals" style="width:100%;padding:9px;background:#10b981;color:#052e16;font-weight:bold;border:none;border-radius:6px;">Calculate & Save My Targets</button>
+  </div>
+
+  <div id="custom-box" style="display:none;background:#1e293b;padding:10px;border-radius:8px;margin-bottom:10px;border:1px solid #334155;">
     <input id="c-name" placeholder="Food name (e.g. ragi)" style="width:100%;padding:8px;margin-bottom:6px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;box-sizing:border-box;">
     <select id="c-unit" style="width:100%;padding:8px;margin-bottom:6px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;">
       <option value="piece">Per 1 Piece / Serving</option>
@@ -32,10 +62,10 @@
   </div>
 
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#1e293b;padding:12px;border-radius:10px;text-align:center;margin-bottom:12px;">
-    <div><div id="t-cal" style="font-weight:bold;color:#10b981;font-size:1.1rem;">0</div><small>Kcal / 1850</small></div>
-    <div><div id="t-pro" style="font-weight:bold;color:#10b981;font-size:1.1rem;">0g</div><small>Pro / 130g</small></div>
-    <div><div id="t-carb" style="font-weight:bold;color:#10b981;font-size:1.1rem;">0g</div><small>Carb / 195g</small></div>
-    <div><div id="t-fat" style="font-weight:bold;color:#10b981;font-size:1.1rem;">0g</div><small>Fat / 60g</small></div>
+    <div><div id="t-cal" style="font-weight:bold;color:#10b981;font-size:1.1rem;">0</div><small id="lbl-cal">Kcal / 1850</small></div>
+    <div><div id="t-pro" style="font-weight:bold;color:#10b981;font-size:1.1rem;">0g</div><small id="lbl-pro">Pro / 130g</small></div>
+    <div><div id="t-carb" style="font-weight:bold;color:#10b981;font-size:1.1rem;">0g</div><small id="lbl-carb">Carb / 195g</small></div>
+    <div><div id="t-fat" style="font-weight:bold;color:#10b981;font-size:1.1rem;">0g</div><small id="lbl-fat">Fat / 60g</small></div>
   </div>
 
   <textarea id="food-in" rows="3" placeholder="e.g., 6 eggs, 6 egg whites, 1.5 chapatis, 150g chicken breast" style="width:100%;padding:10px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#fff;box-sizing:border-box;font-size:1rem;"></textarea>
@@ -70,10 +100,13 @@ var DB = {
 };
 
 var items = [];
+var goals = { cal: 1850, p: 130, c: 195, f: 60 };
 try {
   var sc = JSON.parse(localStorage.getItem("ms_custom") || "{}");
   for (var k in sc) { DB[k] = sc[k]; }
   items = JSON.parse(localStorage.getItem("ms_items") || "[]");
+  var sg = JSON.parse(localStorage.getItem("ms_goals") || "null");
+  if (sg && sg.cal) goals = sg;
 } catch (e) {}
 
 function getQty(str) {
@@ -90,7 +123,16 @@ function getQty(str) {
 }
 
 function render() {
-  try { localStorage.setItem("ms_items", JSON.stringify(items)); } catch (e) {}
+  try {
+    localStorage.setItem("ms_items", JSON.stringify(items));
+    localStorage.setItem("ms_goals", JSON.stringify(goals));
+  } catch (e) {}
+
+  document.getElementById("lbl-cal").textContent = "Kcal / " + goals.cal;
+  document.getElementById("lbl-pro").textContent = "Pro / " + goals.p + "g";
+  document.getElementById("lbl-carb").textContent = "Carb / " + goals.c + "g";
+  document.getElementById("lbl-fat").textContent = "Fat / " + goals.f + "g";
+
   var cal = 0, p = 0, c = 0, f = 0;
   var listEl = document.getElementById("list");
   listEl.innerHTML = "";
@@ -119,70 +161,3 @@ document.getElementById("add-btn").onclick = function() {
   var inp = document.getElementById("food-in");
   var raw = inp.value.trim().toLowerCase();
   if (!raw) { st.textContent = "Type a food first."; return; }
-  var keys = Object.keys(DB).sort(function(a, b) { return b.length - a.length; });
-  var parts = raw.split(/,|\band\b|\+|&/);
-  var found = 0;
-  parts.forEach(function(part) {
-    var clean = part.trim();
-    if (!clean) return;
-    var pq = getQty(clean);
-    for (var k = 0; k < keys.length; k++) {
-      var key = keys.slice(k, k + 1).toString();
-      if (clean.indexOf(key) !== -1) {
-        var fd = DB[key];
-        var m = pq.q;
-        var lbl = pq.q + " x " + key;
-        if (fd.u === "g" || fd.unit === "100g") {
-          var grams = pq.g ? pq.q : pq.q * 100;
-          m = grams / 100;
-          lbl = grams + "g " + key;
-        }
-        items.unshift({
-          name: lbl,
-          cal: Math.round(fd.cal * m),
-          p: Number((fd.p * m).toFixed(1)),
-          c: Number((fd.c * m).toFixed(1)),
-          f: Number((fd.f * m).toFixed(1))
-        });
-        found++;
-        break;
-      }
-    }
-  });
-  if (!found) { st.textContent = "Food not in list. Tap '+ Food' above!"; return; }
-  inp.value = "";
-  render();
-};
-
-document.getElementById("food-btn").onclick = function() {
-  var b = document.getElementById("custom-box");
-  b.style.display = b.style.display === "none" ? "block" : "none";
-};
-
-document.getElementById("save-food").onclick = function() {
-  var name = document.getElementById("c-name").value.trim().toLowerCase();
-  var unit = document.getElementById("c-unit").value;
-  var p = parseFloat(document.getElementById("c-p").value) || 0;
-  var c = parseFloat(document.getElementById("c-c").value) || 0;
-  var f = parseFloat(document.getElementById("c-f").value) || 0;
-  if (!name) return;
-  var entry = { u: unit === "100g" ? "g" : "p", cal: Math.round(p * 4 + c * 4 + f * 9), p: p, c: c, f: f };
-  DB[name] = entry;
-  try {
-    var sc = JSON.parse(localStorage.getItem("ms_custom") || "{}");
-    sc[name] = entry;
-    localStorage.setItem("ms_custom", JSON.stringify(sc));
-  } catch (e) {}
-  document.getElementById("c-name").value = "";
-  document.getElementById("c-p").value = "";
-  document.getElementById("c-c").value = "";
-  document.getElementById("c-f").value = "";
-  document.getElementById("custom-box").style.display = "none";
-  document.getElementById("status").textContent = "Saved " + name + "!";
-};
-
-document.getElementById("reset-btn").onclick = function() { items = []; render(); };
-render();
-</script>
-</body>
-</html>
