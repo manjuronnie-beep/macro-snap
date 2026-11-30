@@ -7,11 +7,12 @@
   <h2 style="margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;gap:4px">
     <span style="font-size:1.1rem">Macro Snap</span>
     <div style="display:flex;gap:4px;flex-wrap:wrap">
-      <button id="bg" style="background:#334155;color:#fff;border:0;padding:6px 8px;border-radius:6px;font-size:0.74rem">Goals</button>
-      <button id="bf" style="background:#334155;color:#fff;border:0;padding:6px 8px;border-radius:6px;font-size:0.74rem">+ Food</button>
-      <button id="bh" style="background:#334155;color:#fff;border:0;padding:6px 8px;border-radius:6px;font-size:0.74rem">Log</button>
-      <button id="bs" style="background:#334155;color:#fff;border:0;padding:6px 8px;border-radius:6px;font-size:0.74rem">Share</button>
-      <button id="br" style="background:#334155;color:#fff;border:0;padding:6px 8px;border-radius:6px;font-size:0.74rem">Reset</button>
+      <button id="bg" style="background:#334155;color:#fff;border:0;padding:6px 7px;border-radius:6px;font-size:0.72rem">Goals</button>
+      <button id="bf" style="background:#334155;color:#fff;border:0;padding:6px 7px;border-radius:6px;font-size:0.72rem">+ Food</button>
+      <button id="bi" style="background:#334155;color:#10b981;border:0;padding:6px 7px;border-radius:6px;font-size:0.72rem;font-weight:bold">Info</button>
+      <button id="bh" style="background:#334155;color:#fff;border:0;padding:6px 7px;border-radius:6px;font-size:0.72rem">Log</button>
+      <button id="bs" style="background:#334155;color:#fff;border:0;padding:6px 7px;border-radius:6px;font-size:0.72rem">Share</button>
+      <button id="br" style="background:#334155;color:#fff;border:0;padding:6px 7px;border-radius:6px;font-size:0.72rem">Reset</button>
     </div>
   </h2>
 
@@ -46,6 +47,12 @@
     <button id="sf" style="width:100%;padding:8px;background:#10b981;color:#052e16;font-weight:bold;border:0;border-radius:6px">Save Food</button>
   </div>
 
+  <div id="pi" style="display:none;background:#1e293b;padding:10px;border-radius:8px;margin-bottom:10px">
+    <div style="font-size:0.82rem;font-weight:bold;margin-bottom:6px;color:#10b981">Food Nutrition & Health Guide</div>
+    <input id="is" placeholder="Search food (e.g. jowar, ragi, soya, egg)" style="width:100%;padding:8px;margin-bottom:8px;background:#0f172a;color:#fff;border:1px solid #334155;box-sizing:border-box">
+    <div id="il" style="max-height:200px;overflow-y:auto"></div>
+  </div>
+
   <div id="ph" style="display:none;background:#1e293b;padding:10px;border-radius:8px;margin-bottom:10px">
     <div style="font-size:0.82rem;font-weight:bold;margin-bottom:6px">7-Day Consistency & Weight Log</div>
     <div id="stk" style="display:flex;gap:6px;margin-bottom:8px"></div>
@@ -71,12 +78,10 @@
   </div>
   <div id="cb" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"></div>
 
+  <div id="qb" style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px"></div>
   <div id="ac-box" style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px"></div>
 
-  <div style="display:flex;gap:6px;align-items:stretch">
-    <textarea id="in" rows="2" placeholder="Type or tap Mic: 2 jowar rotis, 6 egg whites, 1 tsp ghee" style="width:82%;padding:10px;border-radius:8px;background:#1e293b;color:#fff;border:1px solid #334155;box-sizing:border-box;font-size:1rem"></textarea>
-    <button id="mic" style="width:18%;background:#1e293b;color:#10b981;border:1px solid #334155;border-radius:8px;font-weight:bold;font-size:0.85rem">Mic</button>
-  </div>
+  <textarea id="in" rows="2" placeholder="Tap a quantity above or type: 2 jowar rotis, 6 egg whites, 1 tsp ghee" style="width:100%;padding:10px;border-radius:8px;background:#1e293b;color:#fff;border:1px solid #334155;box-sizing:border-box;font-size:1rem"></textarea>
   <button id="go" style="width:100%;margin-top:8px;padding:12px;background:#10b981;color:#052e16;font-weight:bold;border:0;border-radius:8px;font-size:1rem">Calculate & Log</button>
   <div id="st" style="color:#f59e0b;font-size:0.85rem;margin-top:6px"></div>
   <div id="ls" style="margin-top:8px"></div>
