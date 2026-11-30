@@ -28,14 +28,15 @@ function drawSteps() {
     'height:100%;width:' + pct + '%;transition:width 0.3s"></div></div>' +
     '<div id="stp-btns" style="display:flex;gap:5px;flex-wrap:wrap"></div>';
   var row = document.getElementById("stp-btns");
-  [[1000,"+1k"],[2500,"+2.5k"],[5000,"+5k"]].forEach(function(it) {
-    var b = document.createElement("button");
-    b.textContent = it;
-    b.style.cssText = "background:#233330;color:#a7dfd4;border:1px solid " +
-      "#354f4a;border-radius:99px;padding:5px 10px;font-size:0.74rem";
-    b.onclick = function() { steps += it; drawSteps(); };
-    row.appendChild(b);
-  });
+  [["1000","+1k"],["2500","+2.5k"],["5000","+5k"]].forEach(function(it) {
+  var b = document.createElement("button");
+  var val = +it.shift(), lbl = it.pop();
+  b.textContent = lbl;
+  b.style.cssText = "background:#233330;color:#a7dfd4;border:1px solid " +
+    "#354f4a;border-radius:99px;padding:5px 10px;font-size:0.74rem";
+  b.onclick = function() { steps += val; drawSteps(); };
+  row.appendChild(b);
+});
   var wb = document.createElement("button");
   wb.textContent = walkOn ? "Stop Auto" : "Auto Walk";
   wb.style.cssText = "background:" + (walkOn ? "#302a1f;color:#e6c78c;" :
@@ -74,8 +75,8 @@ woSel.style.cssText = "padding:6px 10px;font-size:0.75rem;border-radius:99px";
  ["lw","Daily: Lower + Core"],
  ["cd","Cardio & Conditioning"]].forEach(function(o) {
   var op = document.createElement("option");
-  op.value = o; op.textContent = o;
-  woSel.appendChild(op);
+  op.value = o.shift(); op.textContent = o.pop();
+    woSel.appendChild(op);
 });
 woHead.appendChild(woSel);
 fitCard.appendChild(woHead);
