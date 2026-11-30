@@ -1,17 +1,41 @@
 var DB = {
-  "egg white":{u:"p",c:17,p:3.6,k:0.2,f:0.1},"whole egg":{u:"p",c:72,p:6.3,k:0.4,f:5},"egg":{u:"p",c:72,p:6.3,k:0.4,f:5},
-  "egg bhurji":{u:"p",c:165,p:12.5,k:2,f:12},"roti":{u:"p",c:104,p:3,k:22,f:0.4},"chapati":{u:"p",c:104,p:3,k:22,f:0.4},
-  "jowar roti":{u:"p",c:115,p:3.4,k:24,f:0.6},"jolada rotti":{u:"p",c:115,p:3.4,k:24,f:0.6},"ragi mudde":{u:"p",c:180,p:4,k:38,f:0.8},
-  "besan chilla":{u:"p",c:130,p:6.5,k:16,f:4.5},"pea protein":{u:"p",c:120,p:25,k:2,f:1.5},"whey":{u:"p",c:120,p:24,k:3,f:1.5},
-  "idli":{u:"p",c:58,p:2,k:12,f:0.4},"dosa":{u:"p",c:168,p:4,k:29,f:3.7},"dal":{u:"p",c:150,p:8,k:22,f:3},
-  "sambar":{u:"p",c:110,p:4,k:16,f:3},"poha":{u:"p",c:250,p:4,k:45,f:6},"upma":{u:"p",c:210,p:5,k:34,f:6},
-  "chaas":{u:"p",c:45,p:2,k:4,f:2},"banana":{u:"p",c:105,p:1.3,k:27,f:0.4},"peanut butter":{u:"p",c:94,p:4,k:3,f:8},
-  "ghee":{u:"p",c:45,p:0,k:0,f:5},"oil":{u:"p",c:40,p:0,k:0,f:4.5},"butter":{u:"p",c:36,p:0,k:0,f:4},
-  "jaggery":{u:"p",c:38,p:0,k:9.8,f:0},"sugar":{u:"p",c:20,p:0,k:5,f:0},
-  "chicken breast":{u:"g",c:165,p:31,k:0,f:3.6},"paneer bhurji":{u:"g",c:240,p:15,k:5,f:18},"paneer":{u:"g",c:265,p:18,k:3.5,f:20},
-  "soya chunks":{u:"g",c:345,p:52,k:33,f:0.5},"sprouts":{u:"g",c:95,p:7.5,k:15,f:0.5},"kala chana":{u:"g",c:164,p:8.9,k:27,f:2.6},
-  "rajma":{u:"g",c:140,p:8.7,k:25,f:0.5},"rice":{u:"g",c:130,p:2.7,k:28,f:0.3},"oats":{u:"g",c:389,p:16.9,k:66,f:6.9},
-  "curd":{u:"g",c:60,p:3.1,k:4.7,f:3.3},"milk":{u:"g",c:62,p:3.2,k:4.8,f:3.3}
+  "egg white":{u:"p",c:17,p:3.6,k:0.2,f:0.1,d:"Pure lean protein (albumin), zero cholesterol, fast-digesting."},
+  "whole egg":{u:"p",c:72,p:6.3,k:0.4,f:5,d:"Complete protein + choline, vitamin D, B12, and healthy yolk fats."},
+  "egg":{u:"p",c:72,p:6.3,k:0.4,f:5,d:"Complete amino acid profile; high satiety for fat loss."},
+  "egg bhurji":{u:"p",c:165,p:12.5,k:2,f:12,d:"High-protein Indian scramble; watch added oil/butter."},
+  "roti":{u:"p",c:104,p:3,k:22,f:0.4,d:"Whole wheat complex carbs + ~2.5g dietary fiber per piece."},
+  "chapati":{u:"p",c:104,p:3,k:22,f:0.4,d:"Whole wheat complex carbs + ~2.5g dietary fiber per piece."},
+  "jowar roti":{u:"p",c:115,p:3.4,k:24,f:0.6,d:"Gluten-free sorghum millet; high fiber, magnesium, slow-digesting."},
+  "jolada rotti":{u:"p",c:115,p:3.4,k:24,f:0.6,d:"North Karnataka staple; low glycemic index, keeps you full longer."},
+  "ragi mudde":{u:"p",c:180,p:4,k:38,f:0.8,d:"Finger millet; richest plant source of calcium + iron and fiber."},
+  "besan chilla":{u:"p",c:130,p:6.5,k:16,f:4.5,d:"Chickpea flour pancake; higher protein & lower GI than wheat."},
+  "pea protein":{u:"p",c:120,p:25,k:2,f:1.5,d:"Plant-based isolate rich in BCAAs and iron; dairy-free."},
+  "whey":{u:"p",c:120,p:24,k:3,f:1.5,d:"Fast-absorbing dairy protein; ideal post-workout recovery."},
+  "idli":{u:"p",c:58,p:2,k:12,f:0.4,d:"Steamed fermented rice-lentil cake; light, gut-friendly, low fat."},
+  "dosa":{u:"p",c:168,p:4,k:29,f:3.7,d:"Fermented rice-urad crepe; pair with sambar for extra protein."},
+  "dal":{u:"p",c:150,p:8,k:22,f:3,d:"Lentil bowl rich in folate, potassium, and plant protein."},
+  "sambar":{u:"p",c:110,p:4,k:16,f:3,d:"Toor dal + vegetables + tamarind; high fiber and antioxidants."},
+  "poha":{u:"p",c:250,p:4,k:45,f:6,d:"Flattened rice; easy-to-digest carbs and iron when paired with peanuts."},
+  "upma":{u:"p",c:210,p:5,k:34,f:6,d:"Semolina breakfast; add veggies or sprouts to boost protein."},
+  "chaas":{u:"p",c:45,p:2,k:4,f:2,d:"Spiced buttermilk; natural probiotics, electrolytes, and hydration."},
+  "banana":{u:"p",c:105,p:1.3,k:27,f:0.4,d:"Quick pre-workout energy + potassium to prevent muscle cramps."},
+  "peanut butter":{u:"p",c:94,p:4,k:3,f:8,d:"Calorie-dense monounsaturated fats + vitamin E (1 tbsp = 16g)."},
+  "ghee":{u:"p",c:45,p:0,k:0,f:5,d:"Clarified butter (1 tsp = 5g); fat-soluble vitamins A, D, E, K."},
+  "oil":{u:"p",c:40,p:0,k:0,f:4.5,d:"Cooking oil (1 tsp = 4.5g fat); measure carefully during fat loss."},
+  "butter":{u:"p",c:36,p:0,k:0,f:4,d:"Dairy fat (1 tsp); rich in vitamin A and saturated fat."},
+  "jaggery":{u:"p",c:38,p:0,k:9.8,f:0,d:"Unrefined cane sugar (10g); trace iron/minerals, same calories as sugar."},
+  "sugar":{u:"p",c:20,p:0,k:5,f:0,d:"Refined sucrose (1 tsp = 5g); fast simple carbs."},
+  "chicken breast":{u:"g",c:165,p:31,k:0,f:3.6,d:"Leanest meat protein (per 100g raw/cooked); rich in niacin & B6."},
+  "paneer bhurji":{u:"g",c:240,p:15,k:5,f:18,d:"Scrambled cottage cheese; high calcium & slow-digesting casein."},
+  "paneer":{u:"g",c:265,p:18,k:3.5,f:20,d:"Slow-digesting casein protein + calcium; high in healthy dairy fat."},
+  "soya chunks":{u:"g",c:345,p:52,k:33,f:0.5,d:"Highest vegetarian protein density (52g/100g dry) + fiber & iron."},
+  "sprouts":{u:"g",c:95,p:7.5,k:15,f:0.5,d:"Germinated moong/grams; boosts enzyme activity & vitamin C."},
+  "kala chana":{u:"g",c:164,p:8.9,k:27,f:2.6,d:"Black chickpeas (cooked 100g); very high fiber & slow-release energy."},
+  "rajma":{u:"g",c:140,p:8.7,k:25,f:0.5,d:"Kidney beans (cooked 100g); rich in resistant starch & folate."},
+  "rice":{u:"g",c:130,p:2.7,k:28,f:0.3,d:"Cooked white rice (100g); clean, easily digestible glycogen fuel."},
+  "oats":{u:"g",c:389,p:16.9,k:66,f:6.9,d:"Whole grain (100g dry); beta-glucan fiber lowers cholesterol."},
+  "curd":{u:"g",c:60,p:3.1,k:4.7,f:3.3,d:"Homemade dahi (100g); gut probiotics, calcium, and B12."},
+  "milk":{u:"g",c:62,p:3.2,k:4.8,f:3.3,d:"Toned milk (100ml); balanced casein + whey proteins & calcium."}
 };
 var items = [], goals = {c:1850,p:130,k:195,f:60}, combos = [], hist = [];
 try {
@@ -35,7 +59,6 @@ function qty(s) {
   var base = (!isNaN(n)&&n>0)?n:1;
   return {q:isTbsp?base*3:base, g:isG, tb:isTbsp, rawQ:base};
 }
-
 function updateTip(cal, pro) {
   var remC = Math.round(goals.c - cal);
   var remP = Math.round(goals.p - pro);
@@ -50,6 +73,22 @@ function updateTip(cal, pro) {
     var whey = +(remP / 24).toFixed(1);
     el.textContent = "Need " + remP + "g protein in " + remC + " kcal: try " + eggs + " egg whites, " + soya + "g soya chunks, or " + whey + " scoop protein.";
   }
+}
+
+function drawInfo(filter) {
+  var box = document.getElementById("il");
+  box.innerHTML = "";
+  var q = (filter || "").trim().toLowerCase();
+  var keys = Object.keys(DB).filter(function(k) { return !q || k.indexOf(q) !== -1; });
+  keys.forEach(function(k) {
+    var it = DB[k];
+    var card = document.createElement("div");
+    card.style.cssText = "background:#0f172a;padding:8px 10px;border-radius:6px;margin-bottom:6px;border-left:2px solid #10b981";
+    card.innerHTML = "<div style='display:flex;justify-content:space-between'><b style='text-transform:capitalize;font-size:0.84rem'>" + k + "</b><span style='color:#10b981;font-size:0.76rem'>" + it.c + " kcal / " + (it.u==="g"?"100g":"1 svg") + "</span></div>" +
+      "<div style='font-size:0.75rem;color:#94a3b8;margin:2px 0'>Protein: " + it.p + "g | Carbs: " + it.k + "g | Fat: " + it.f + "g</div>" +
+      "<div style='font-size:0.74rem;color:#cbd5e1'>" + (it.d || "Custom saved food item.") + "</div>";
+    box.appendChild(card);
+  });
 }
 
 function drawHistory() {
@@ -76,6 +115,7 @@ function drawHistory() {
     r.appendChild(dl); hl.appendChild(r);
   });
 }
+
 function drawCombos() {
   try { localStorage.setItem("ms_m",JSON.stringify(combos)); } catch(e) {}
   var box = document.getElementById("cb");
@@ -124,6 +164,22 @@ function draw() {
   updateTip(c, p);
 }
 
+var qChips = ["0.5 ", "1 ", "2 ", "50g ", "100g ", "150g ", "1 tsp "];
+var qb = document.getElementById("qb");
+qChips.forEach(function(q) {
+  var btn = document.createElement("button");
+  btn.textContent = q.trim();
+  btn.style.cssText = "background:#1e293b;color:#cbd5e1;border:1px solid #334155;padding:4px 8px;border-radius:6px;font-size:0.74rem";
+  btn.onclick = function() {
+    var box = document.getElementById("in");
+    var val = box.value;
+    var sep = (val && !/[\s,]$/.test(val)) ? ", " : "";
+    box.value = val + sep + q;
+    box.focus();
+  };
+  qb.appendChild(btn);
+});
+
 document.getElementById("in").oninput = function() {
   var ac = document.getElementById("ac-box");
   ac.innerHTML = "";
@@ -146,22 +202,7 @@ document.getElementById("in").oninput = function() {
   });
 };
 
-document.getElementById("mic").onclick = function() {
-  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-  var st = document.getElementById("st");
-  if (!SR) { st.textContent = "Voice input not supported in this view; use keyboard mic."; return; }
-  var rec = new SR();
-  rec.lang = "en-IN";
-  st.textContent = "Listening... speak your meal now.";
-  rec.onresult = function(e) {
-    var transcript = e.results.item(0).item(0).transcript;
-    var box = document.getElementById("in");
-    box.value = (box.value ? box.value + ", " : "") + transcript;
-    st.textContent = "Heard: " + transcript;
-  };
-  rec.onerror = function() { st.textContent = "Could not hear clearly. Try again."; };
-  rec.start();
-};
+document.getElementById("is").oninput = function() { drawInfo(this.value); };
 
 document.getElementById("go").onclick = function() {
   var st = document.getElementById("st"); st.textContent = "";
@@ -212,11 +253,9 @@ document.getElementById("bs").onclick = function() {
   var msg = "Macro Snap Summary:\nCalories: "+Math.round(c)+"/"+goals.c+" kcal\nProtein: "+Math.round(p)+"/"+goals.p+"g\nCarbs: "+Math.round(k)+"/"+goals.k+"g\nFat: "+Math.round(f)+"/"+goals.f+"g\n\nMeals:\n"+(lines.length?lines.join("\n"):"None logged yet");
   if (navigator.share) { navigator.share({title:"Macro Snap",text:msg}).catch(function(){}); }
   else if (navigator.clipboard) { navigator.clipboard.writeText(msg); document.getElementById("st").textContent="Copied summary to clipboard!"; }
-  else { alert(msg); }
-};
 
-function hidePanels(except) {
-  ["pg","pf","ph"].forEach(function(id) {
+  function hidePanels(except) {
+  ["pg","pf","pi","ph"].forEach(function(id) {
     var el = document.getElementById(id);
     if (id === except) el.style.display = el.style.display === "none" ? "block" : "none";
     else el.style.display = "none";
@@ -225,6 +264,7 @@ function hidePanels(except) {
 
 document.getElementById("bg").onclick = function() { hidePanels("pg"); };
 document.getElementById("bf").onclick = function() { hidePanels("pf"); };
+document.getElementById("bi").onclick = function() { hidePanels("pi"); drawInfo(""); };
 document.getElementById("bh").onclick = function() { hidePanels("ph"); drawHistory(); };
 
 document.getElementById("sg").onclick = function() {
@@ -252,4 +292,4 @@ document.getElementById("sf").onclick = function() {
 document.getElementById("br").onclick = function() { items=[]; draw(); };
 drawCombos(); draw();
 document.getElementById("st").textContent = "Ready!";
-
+  
