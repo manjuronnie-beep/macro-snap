@@ -1,3 +1,4 @@
+try {
 var items=[], goals={c:1850,p:130,k:195,f:60}, combos=[], hist=[];
 try {
   var sc=JSON.parse(localStorage.getItem("ms_c")||"{}");
@@ -241,3 +242,4 @@ document.getElementById("sf").onclick=function() {
 drawCombos();
 draw();
 document.getElementById("st").textContent="Ready!";
+} catch(err) { document.getElementById("st").textContent = "ERR: " + err.message; }
