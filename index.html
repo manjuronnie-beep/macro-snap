@@ -4,12 +4,13 @@
 <title>Macro Snap</title>
 <body style="margin:0;background:#0f172a;color:#f8fafc;font-family:sans-serif;padding:16px">
 <div style="max-width:480px;margin:auto">
-  <h2 style="margin:0 0 12px;display:flex;justify-content:space-between">
-    <span>Macro Snap</span>
-    <div>
-      <button id="bg" style="background:#334155;color:#fff;border:0;padding:6px 10px;border-radius:6px">Goals</button>
-      <button id="bf" style="background:#334155;color:#fff;border:0;padding:6px 10px;border-radius:6px">+ Food</button>
-      <button id="br" style="background:#334155;color:#fff;border:0;padding:6px 10px;border-radius:6px">Reset</button>
+  <h2 style="margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;gap:4px">
+    <span style="font-size:1.15rem">Macro Snap</span>
+    <div style="display:flex;gap:4px;flex-wrap:wrap">
+      <button id="bg" style="background:#334155;color:#fff;border:0;padding:6px 8px;border-radius:6px;font-size:0.75rem">Goals</button>
+      <button id="bf" style="background:#334155;color:#fff;border:0;padding:6px 8px;border-radius:6px;font-size:0.75rem">+ Food</button>
+      <button id="bs" style="background:#334155;color:#fff;border:0;padding:6px 8px;border-radius:6px;font-size:0.75rem">Share</button>
+      <button id="br" style="background:#334155;color:#fff;border:0;padding:6px 8px;border-radius:6px;font-size:0.75rem">Reset</button>
     </div>
   </h2>
 
@@ -44,14 +45,22 @@
     <button id="sf" style="width:100%;padding:8px;background:#10b981;color:#052e16;font-weight:bold;border:0;border-radius:6px">Save Food</button>
   </div>
 
-  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#1e293b;padding:10px;border-radius:8px;text-align:center;margin-bottom:10px">
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#1e293b;padding:10px;border-radius:8px;text-align:center;margin-bottom:8px">
     <div><b id="vc" style="color:#10b981">0</b><br><small id="lc">Kcal/1850</small></div>
     <div><b id="vp" style="color:#10b981">0g</b><br><small id="lp">Pro/130g</small></div>
     <div><b id="vk" style="color:#10b981">0g</b><br><small id="lk">Carb/195g</small></div>
     <div><b id="vf" style="color:#10b981">0g</b><br><small id="lf">Fat/60g</small></div>
   </div>
 
-  <textarea id="in" rows="2" placeholder="e.g. 6 eggs, 1.5 chapatis, 150g chicken breast" style="width:100%;padding:10px;border-radius:8px;background:#1e293b;color:#fff;border:1px solid #334155;box-sizing:border-box;font-size:1rem"></textarea>
+  <div id="tip" style="background:#1e293b;border-left:3px solid #10b981;padding:8px 10px;border-radius:6px;font-size:0.8rem;color:#cbd5e1;margin-bottom:10px"></div>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+    <span style="font-size:0.78rem;color:#94a3b8">1-Tap Combos:</span>
+    <button id="bc" style="background:#1e293b;color:#10b981;border:1px solid #334155;padding:4px 8px;border-radius:6px;font-size:0.74rem">+ Save Current Log as Combo</button>
+  </div>
+  <div id="cb" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"></div>
+
+  <textarea id="in" rows="2" placeholder="e.g. 2 chapatis + 1 tsp ghee, 6 egg whites, 150g chicken" style="width:100%;padding:10px;border-radius:8px;background:#1e293b;color:#fff;border:1px solid #334155;box-sizing:border-box;font-size:1rem"></textarea>
   <button id="go" style="width:100%;margin-top:8px;padding:12px;background:#10b981;color:#052e16;font-weight:bold;border:0;border-radius:8px;font-size:1rem">Calculate & Log</button>
   <div id="st" style="color:#f59e0b;font-size:0.85rem;margin-top:6px"></div>
   <div id="ls" style="margin-top:8px"></div>
