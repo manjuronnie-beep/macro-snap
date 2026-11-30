@@ -86,7 +86,6 @@ function drawInfo(q){
     box.appendChild(d);
   });
 }
-
 function drawHist(){
   try{localStorage.setItem("ms_h",JSON.stringify(hist));}catch(e){}
   var stk=document.getElementById("stk"); stk.innerHTML="";
@@ -117,29 +116,6 @@ function drawCombos(){
 }
 
 ["0.5 ","1 ","2 ","50g ","100g ","150g ","1 tsp "].forEach(function(q){
-  var b=document.createElement("button"); b.textContent=q.trim(); b.style.cssText="background:#1e293b;color:#cbd5e1;border:1px solid #334155;padding:4px 8px;border-radius:6px;font-size:0.74rem";
-  b.onclick=function(){var bx=document.getElementById("in"),v=bx.value;bx.value=v+(v&&!/[\s,]$/.test(v)?", ":"")+q;bx.focus();};
-  document.getElementById("qb").appendChild(b);
-});
-
-document.getElementById("in").oninput=function(){
-  var ac=document.getElementById("ac-box"); ac.innerHTML="";
-  var last=this.value.toLowerCase().split(/,|\band\b|\+|&/).pop().trim().replace(/^[\d.\s]+/,"");
-  if(last.length<2)return;
-  Object.keys(DB).filter(function(k){return k.indexOf(last)!==-1;}).slice(0,5).forEach(function(m){
-    var p=document.createElement("button"); p.textContent=m; p.style.cssText="background:#334155;color:#10b981;border:0;padding:4px 9px;border-radius:99px;font-size:0.75rem";
-    p.onclick=function(){var bx=document.getElementById("in"),i=bx.value.toLowerCase().lastIndexOf(last);if(i!==-1)bx.value=bx.value.slice(0,i)+m+", ";ac.innerHTML="";bx.focus();};
-    ac.appendChild(p);
-  });
-};
-
-document.getElementById("is").oninput=function(){drawInfo(this.value);};
-document.getElementById("go").onclick=function(){
-  var st=document.getElementById("st"); st.textContent=""; document.getElementById("ac-box").innerHTML="";
-  var inp=document.getElementById("in"), raw=inp.value.trim().toLowerCase(); if(!raw){st.textContent="Enter a food.";return;}
-  var keys=Object.keys(DB).sort(function(a,b){return b.length-a.length;}), parts=raw.split(/,|\band\b|\+|&/), found=0;
-
-  ["0.5 ","1 ","2 ","50g ","100g ","150g ","1 tsp "].forEach(function(q){
   var b=document.createElement("button"); b.textContent=q.trim(); b.style.cssText="background:#1e293b;color:#cbd5e1;border:1px solid #334155;padding:4px 8px;border-radius:6px;font-size:0.74rem";
   b.onclick=function(){var bx=document.getElementById("in"),v=bx.value;bx.value=v+(v&&!/[\s,]$/.test(v)?", ":"")+q;bx.focus();};
   document.getElementById("qb").appendChild(b);
@@ -208,4 +184,3 @@ document.getElementById("sf").onclick=function(){
 };
 drawCombos(); draw();
 document.getElementById("st").textContent="Ready!";
-  
