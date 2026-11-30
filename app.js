@@ -47,8 +47,120 @@ function drawCombos(){try{localStorage.setItem("ms_m",JSON.stringify(combos));}c
 ["0.5 ","1 ","2 ","50g ","100g ","150g ","1 tsp "].forEach(function(q){var b=document.createElement("button");b.textContent=q.trim();b.style.cssText="background:#1e293b;color:#cbd5e1;border:1px solid #334155;padding:4px 8px;border-radius:6px;font-size:0.74rem";b.onclick=function(){var bx=document.getElementById("in"),v=bx.value;bx.value=v+(v&&!/[\s,]$/.test(v)?", ":"")+q;bx.focus();};document.getElementById("qb").appendChild(b);});
 document.getElementById("in").oninput=function(){var ac=document.getElementById("ac-box");ac.innerHTML="";var last=this.value.toLowerCase().split(/,|\band\b|\+|&/).pop().trim().replace(/^[\d.\s]+/,"");if(last.length<2)return;Object.keys(DB).filter(function(k){return k.indexOf(last)!==-1;}).slice(0,5).forEach(function(m){var p=document.createElement("button");p.textContent=m;p.style.cssText="background:#334155;color:#10b981;border:0;padding:4px 9px;border-radius:99px;font-size:0.75rem";p.onclick=function(){var bx=document.getElementById("in"),i=bx.value.toLowerCase().lastIndexOf(last);if(i!==-1)bx.value=bx.value.slice(0,i)+m+", ";ac.innerHTML="";bx.focus();};ac.appendChild(p);});};
 document.getElementById("is").oninput=function(){drawInfo(this.value);};
-document.getElementById("sf").onclick=function(){var n=document.getElementById("fn").value.trim().toLowerCase(),u=document.getElementById("fu").value,p=+document.getElementById("fp").value||0,k=+document.getElementById("fc").value||0,f=+document.getElementById("ff").value||0;if(!n)return;DB[n]={u:u,c:Math.round(p*4+k*4+f*9),p:p,k:k,f:f,d:"Custom item"};try{var sc=JSON.parse(localStorage.getItem("ms_c")||"{}");sc[n]=DB[n];localStorage.setItem("ms_c",JSON.stringify(sc));}catch(e){}document.getElementById("fn").value="";document.getElementById("fp").value="";document.getElementById("fc").value="";document.getElementById("ff").value="";document.getElementById("pf").style.display="none";};
+document.getElementById("go").onclick = function() {
+  var st = document.getElementById("st");
+  st.textContent = "";
+  document.getElementById("ac-box").innerHTML = "";
+  var inp = document.getElementById("in");
+  var raw = inp.value.trim().toLowerCase();
+  if (!raw) { st.textContent = "Enter a food."; return; }
+  var keys = Object.keys(DB).sort(function(a,b){return b.length-a.length;});
+  var parts = raw.split(/,|\band\b|\+|&/), found = 0;
+  parts.forEach(function(pt) {
+    var cl = pt.trim(); if (!cl) return;
+    var pq = qty(cl);
+    for (var i = 0; i < keys.length; i++) {
+      var key = keys.slice(i, i + 1).toString();
+      if (cl.indexOf(key) !== -1) {
+        var fd = DB[key], m = pq.q;
+        var lbl = (pq.tb ? pq.rq + " tbsp " : pq.q + " x ") + key;
+        if (fd.u === "g") {
+          var gm = pq.g ? pq.q : pq.q * 100;
+          m = gm / 100;
+          lbl = gm + "g " + key;
+        }
+        items.unshift({
+          n: lbl,
+          c: Math.round(fd.c * m),
+          p: +(fd.p * m).toFixed(1),
+          k: +(fd.k * m).toFixed(1),
+          f: +(fd.f * m).toFixed(1)
+        });
+        found++;
+        break;
+      }
+    }
+  });
+  if (!found) { st.textContent = "Not in list. Tap + Food!"; return; }
+  inp.value = "";
+  draw();
+};
+
+function tog(id) {
+  ["pg","pf","pi","ph"].forEach(function(x) {
+    var e = document.getElementById(x);
+    e.style.display = (x === id && e.style.display === "none") ? "block" : "none";
+  });
+}
+document.getElementById("bg").onclick = function() { tog("pg"); };
+document.getElementById("bf").onclick = function() { tog("pf"); };
+document.getElementById("bi").onclick = function() { tog("pi"); drawInfo(""); };
+document.getElementById("bh").onclick = function() { tog("ph"); drawHist(); };
+document.getElementById("br").onclick = function() { items = []; draw(); };
+document.getElementById("svw").onclick = function() {
+  var c = 0, p = 0;
+  items.forEach(function(it) { c += it.c; p += it.p; });
+  var w = parseFloat(document.getElementById("mw").value) || 0;
+  var d = new Date().toLocaleDateString("en-IN", {day:"numeric", month:"short"});
+  hist.unshift({d:d, c:Math.round(c), p:Math.round(p), w:w});
+  document.getElementById("mw").value = "";
+  drawHist();
+};
+document.getElementById("bc").onclick = function() {
+  if (!items.length) return;
+  var n = prompt("Combo name:");
+  if (!n) return;
+  combos.push({name:n.trim(), list:JSON.parse(JSON.stringify(items))});
+  drawCombos();
+};
+document.getElementById("bs").onclick = function() {
+  var c = 0, p = 0, k = 0, f = 0, l = [];
+  items.forEach(function(it) {
+    c += it.c; p += it.p; k += it.k; f += it.f;
+    l.push("- " + it.n + " (" + it.c + " kcal)");
+  });
+  var m = "Macro Snap:\nCal: " + Math.round(c) + "/" + goals.c +
+    "\nPro: " + Math.round(p) + "/" + goals.p + "g\nCarb: " +
+    Math.round(k) + "/" + goals.k + "g\nFat: " + Math.round(f) + "/" + goals.f + "g\n\n" + l.join("\n");
+  if (navigator.share) navigator.share({title:"Macro Snap", text:m}).catch(function(){});
+  else alert(m);
+};
+document.getElementById("sg").onclick = function() {
+  var sx = document.getElementById("sx").value;
+  var ag = +document.getElementById("ag").value;
+  var ht = +document.getElementById("ht").value;
+  var wt = +document.getElementById("wt").value;
+  var ac = +document.getElementById("ac").value;
+  var gl = +document.getElementById("gl").value;
+  if (!ag || !ht || !wt) return;
+  var bmr = (10 * wt) + (6.25 * ht) - (5 * ag) + (sx === "m" ? 5 : -161);
+  var cal = Math.max(sx === "m" ? 1500 : 1200, Math.round((bmr * ac) + gl));
+  var pro = Math.round(wt * 1.8);
+  var fat = Math.max(40, Math.round((cal * 0.27) / 9));
+  goals = {c:cal, p:pro, k:Math.round(Math.max(100, cal - (pro * 4) - (fat * 9)) / 4), f:fat};
+  document.getElementById("pg").style.display = "none";
+  draw();
+};
+document.getElementById("sf").onclick = function() {
+  var n = document.getElementById("fn").value.trim().toLowerCase();
+  var u = document.getElementById("fu").value;
+  var p = +document.getElementById("fp").value || 0;
+  var k = +document.getElementById("fc").value || 0;
+  var f = +document.getElementById("ff").value || 0;
+  if (!n) return;
+  DB[n] = {u:u, c:Math.round(p*4 + k*4 + f*9), p:p, k:k, f:f, d:"Custom item"};
+  try {
+    var sc = JSON.parse(localStorage.getItem("ms_c") || "{}");
+    sc[n] = DB[n];
+    localStorage.setItem("ms_c", JSON.stringify(sc));
+  } catch(e) {}
+  document.getElementById("fn").value = "";
+  document.getElementById("fp").value = "";
+  document.getElementById("fc").value = "";
+  document.getElementById("ff").value = "";
+  document.getElementById("pf").style.display = "none";
+};
 drawCombos();
 draw();
-document.getElementById("st").textContent="Ready!";
+document.getElementById("st").textContent = "Ready!";
 
