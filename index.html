@@ -33,18 +33,18 @@
     </div>
     <div style="display:flex;gap:6px;margin-bottom:8px;">
       <select id="p-act" style="width:50%;padding:8px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;">
-        <option value="1.2">Sedentary (Desk job)</option>
-        <option value="1.375">Light Exercise (1-3d/wk)</option>
+        <option value="1.2">Sedentary</option>
+        <option value="1.375">Light (1-3d/wk)</option>
         <option value="1.55" selected>Moderate (3-5d/wk)</option>
-        <option value="1.725">Heavy Exercise (6-7d/wk)</option>
+        <option value="1.725">Heavy (6-7d/wk)</option>
       </select>
       <select id="p-goal" style="width:50%;padding:8px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;">
-        <option value="loss">Fat Loss (-500 kcal)</option>
-        <option value="maintain">Maintain Weight</option>
-        <option value="gain">Muscle Gain (+300 kcal)</option>
+        <option value="loss">Fat Loss (-500)</option>
+        <option value="maintain">Maintain</option>
+        <option value="gain">Muscle Gain (+300)</option>
       </select>
     </div>
-    <button type="button" id="calc-goals" style="width:100%;padding:9px;background:#10b981;color:#052e16;font-weight:bold;border:none;border-radius:6px;">Calculate & Save My Targets</button>
+    <button type="button" id="calc-goals" style="width:100%;padding:9px;background:#10b981;color:#052e16;font-weight:bold;border:none;border-radius:6px;">Save My Targets</button>
   </div>
 
   <div id="custom-box" style="display:none;background:#1e293b;padding:10px;border-radius:8px;margin-bottom:10px;border:1px solid #334155;">
@@ -75,8 +75,6 @@
 </div>
 
 <script>
-if ("serviceWorker" in navigator) { navigator.serviceWorker.register("./sw.js").catch(function(){}); }
-
 var DB = {
   "egg white": { u: "p", cal: 17, p: 3.6, c: 0.2, f: 0.1 },
   "whole egg": { u: "p", cal: 72, p: 6.3, c: 0.4, f: 5.0 },
@@ -127,12 +125,10 @@ function render() {
     localStorage.setItem("ms_items", JSON.stringify(items));
     localStorage.setItem("ms_goals", JSON.stringify(goals));
   } catch (e) {}
-
   document.getElementById("lbl-cal").textContent = "Kcal / " + goals.cal;
   document.getElementById("lbl-pro").textContent = "Pro / " + goals.p + "g";
   document.getElementById("lbl-carb").textContent = "Carb / " + goals.c + "g";
   document.getElementById("lbl-fat").textContent = "Fat / " + goals.f + "g";
-
   var cal = 0, p = 0, c = 0, f = 0;
   var listEl = document.getElementById("list");
   listEl.innerHTML = "";
@@ -161,3 +157,8 @@ document.getElementById("add-btn").onclick = function() {
   var inp = document.getElementById("food-in");
   var raw = inp.value.trim().toLowerCase();
   if (!raw) { st.textContent = "Type a food first."; return; }
+  var keys = Object.keys(DB).sort(function(a, b) { return b.length - a.length; });
+  var parts = raw.split(/,|\band\b|\+|&/);
+  var found = 0;
+  parts.forEach(function(part) {
+    var clean = part.trim();
