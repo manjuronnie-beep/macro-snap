@@ -254,6 +254,141 @@ document.getElementById("bs").onclick = function() {
   if (navigator.share) { navigator.share({title:"Macro Snap",text:msg}).catch(function(){}); }
   else if (navigator.clipboard) { navigator.clipboard.writeText(msg); document.getElementById("st").textContent="Copied summary to clipboard!"; }
 
+  function drawCombos() {
+  try { localStorage.setItem("ms_m",JSON.stringify(combos)); } catch(e) {}
+  var box = document.getElementById("cb");
+  box.innerHTML = "";
+  combos.forEach(function(cm, idx) {
+    var wrap = document.createElement("div");
+    wrap.style.cssText = "display:inline-flex;align-items:center;background:#1e293b;border:1px solid #334155;border-radius:99px;overflow:hidden";
+    var btn = document.createElement("button");
+    btn.textContent = "+ " + cm.name;
+    btn.style.cssText = "background:none;border:0;color:#f8fafc;padding:5px 9px;font-size:0.75rem";
+    btn.onclick = function() {
+      cm.list.forEach(function(x) { items.unshift({n:x.n,c:x.c,p:x.p,k:x.k,f:x.f}); });
+      document.getElementById("st").textContent = "Added combo: " + cm.name;
+      draw();
+    };
+    var del = document.createElement("button");
+    del.textContent = "x";
+    del.style.cssText = "background:none;border:0;color:#94a3b8;padding:5px 7px;font-size:0.72rem";
+    del.onclick = function() { combos.splice(idx,1); drawCombos(); };
+    wrap.appendChild(btn); wrap.appendChild(del); box.appendChild(wrap);
+  });
+}
+
+function draw() {
+  try { localStorage.setItem("ms_i",JSON.stringify(items)); localStorage.setItem("ms_g",JSON.stringify(goals)); } catch(e) {}
+  document.getElementById("lc").textContent = "Kcal/"+goals.c;
+  document.getElementById("lp").textContent = "Pro/"+goals.p+"g";
+  document.getElementById("lk").textContent = "Carb/"+goals.k+"g";
+  document.getElementById("lf").textContent = "Fat/"+goals.f+"g";
+  var c=0,p=0,k=0,f=0, box=document.getElementById("ls");
+  box.innerHTML = "";
+  items.forEach(function(it, idx) {
+    c+=it.c; p+=it.p; k+=it.k; f+=it.f;
+    var r = document.createElement("div");
+    r.style.cssText = "background:#1e293b;padding:10px;border-radius:8px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center";
+    r.innerHTML = "<div><b style='text-transform:capitalize'>"+it.n+"</b><div style='font-size:0.8rem;color:#94a3b8'>"+it.c+" kcal | P:"+it.p+"g | C:"+it.k+"g | F:"+it.f+"g</div></div>";
+    var b = document.createElement("button");
+    b.textContent = "X"; b.style.cssText = "background:none;border:0;color:#ef4444;font-weight:bold";
+    b.onclick = function() { items.splice(idx,1); draw(); };
+    r.appendChild(b); box.appendChild(r);
+  });
+  document.getElementById("vc").textContent = Math.round(c);
+  document.getElementById("vp").textContent = Math.round(p)+"g";
+  document.getElementById("vk").textContent = Math.round(k)+"g";
+  document.getElementById("vf").textContent = Math.round(f)+"g";
+  updateTip(c, p);
+}
+
+var qChips = ["0.5 ", "1 ", "2 ", "50g ", "100g ", "150g ", "1 tsp "];
+var qb = document.getElementById("qb");
+qChips.forEach(function(q) {
+  var btn = document.createElement("button");
+  btn.textContent = q.trim();
+  btn.style.cssText = "background:#1e293b;color:#cbd5e1;border:1px solid #334155;padding:4px 8px;border-radius:6px;font-size:0.74rem";
+  btn.onclick = function() {
+    var box = document.getElementById("in"), val = box.value;
+    var sep = (val && !/[\s,]$/.test(val)) ? ", " : "";
+    box.value = val + sep + q;
+    box.focus();
+  };
+  qb.appendChild(btn);
+});
+
+document.getElementById("in").oninput = function() {
+  var ac = document.getElementById("ac-box"); ac.innerHTML = "";
+  var parts = this.value.toLowerCase().split(/,|\band\b|\+|&/);
+  var last = parts.pop().trim().replace(/^[\d.\s]+/, "");
+  if (last.length < 2) return;
+  var matches = Object.keys(DB).filter(function(k) { return k.indexOf(last) !== -1; }).slice(0, 5);
+  matches.forEach(function(m) {
+    var pill = document.createElement("button");
+    pill.textContent = m;
+    pill.style.cssText = "background:#334155;color:#10b981;border:0;padding:4px 9px;border-radius:99px;font-size:0.75rem";
+    pill.onclick = function() {
+      var box = document.getElementById("in"), idx = box.value.toLowerCase().lastIndexOf(last);
+      if (idx !== -1) box.value = box.value.slice(0, idx) + m + ", ";
+      ac.innerHTML = ""; box.focus();
+    };
+    ac.appendChild(pill);
+  });
+};
+
+document.getElementById("is").oninput = function() { drawInfo(this.value); };
+
+document.getElementById("go").onclick = function() {
+  var st = document.getElementById("st"); st.textContent = "";
+  document.getElementById("ac-box").innerHTML = "";
+  var inp = document.getElementById("in"), raw = inp.value.trim().toLowerCase();
+  if (!raw) { st.textContent = "Enter a food first."; return; }
+  var keys = Object.keys(DB).sort(function(a,b){return b.length-a.length;});
+  var parts = raw.split(/,|\band\b|\+|&/), found = 0;
+  parts.forEach(function(pt) {
+    var cl = pt.trim(); if (!cl) return;
+    var pq = qty(cl);
+    for (var i=0; i<keys.length; i++) {
+      var key = keys.slice(i,i+1).toString();
+      if (cl.indexOf(key)!==-1) {
+        var fd = DB[key], m = pq.q, lbl = (pq.tb ? pq.rawQ+" tbsp " : pq.q+" x ") + key;
+        if (fd.u==="g") { var gm = pq.g?pq.q:pq.q*100; m = gm/100; lbl = gm+"g "+key; }
+        items.unshift({n:lbl, c:Math.round(fd.c*m), p:+(fd.p*m).toFixed(1), k:+(fd.k*m).toFixed(1), f:+(fd.f*m).toFixed(1)});
+        found++; break;
+      }
+    }
+  });
+  if (!found) { st.textContent = "Not in list. Tap + Food above!"; return; }
+  inp.value = ""; draw();
+};
+
+document.getElementById("svw").onclick = function() {
+  var c=0,p=0; items.forEach(function(it){ c+=it.c; p+=it.p; });
+  var w = parseFloat(document.getElementById("mw").value) || 0;
+  var d = new Date().toLocaleDateString("en-IN", {day:"numeric",month:"short"});
+  hist.unshift({d:d, c:Math.round(c), p:Math.round(p), w:w});
+  document.getElementById("mw").value = ""; drawHistory();
+  document.getElementById("st").textContent = "Saved " + d + " to 7-day log!";
+};
+
+document.getElementById("bc").onclick = function() {
+  if (!items.length) { document.getElementById("st").textContent = "Log a meal first to save it as a combo."; return; }
+  var name = prompt("Name this meal combo (e.g. Breakfast):");
+  if (!name) return;
+  combos.push({name:name.trim(), list:JSON.parse(JSON.stringify(items))});
+  drawCombos();
+  document.getElementById("st").textContent = "Saved combo: " + name.trim();
+};
+
+document.getElementById("bs").onclick = function() {
+  var c=0,p=0,k=0,f=0, lines=[];
+  items.forEach(function(it){ c+=it.c; p+=it.p; k+=it.k; f+=it.f; lines.push("- "+it.n+" ("+it.c+" kcal, "+it.p+"g P)"); });
+  var msg = "Macro Snap Summary:\nCalories: "+Math.round(c)+"/"+goals.c+" kcal\nProtein: "+Math.round(p)+"/"+goals.p+"g\nCarbs: "+Math.round(k)+"/"+goals.k+"g\nFat: "+Math.round(f)+"/"+goals.f+"g\n\nMeals:\n"+(lines.length?lines.join("\n"):"None logged yet");
+  if (navigator.share) { navigator.share({title:"Macro Snap",text:msg}).catch(function(){}); }
+  else if (navigator.clipboard) { navigator.clipboard.writeText(msg); document.getElementById("st").textContent="Copied summary to clipboard!"; }
+  else { alert(msg); }
+};
+  
   function hidePanels(except) {
   ["pg","pf","pi","ph"].forEach(function(id) {
     var el = document.getElementById(id);
