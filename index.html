@@ -4,87 +4,38 @@
 <title>Macro Snap</title>
 <body style="margin:0;background:#0f172a;color:#f8fafc;font-family:sans-serif;padding:16px">
 <div style="max-width:480px;margin:auto">
-  <h2 style="margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;gap:4px">
-    <span style="font-size:1.1rem">Macro Snap</span>
-    <div style="display:flex;gap:4px;flex-wrap:wrap">
-      <button id="bg" style="background:#334155;color:#fff;border:0;padding:6px 7px;border-radius:6px;font-size:0.72rem">Goals</button>
-      <button id="bf" style="background:#334155;color:#fff;border:0;padding:6px 7px;border-radius:6px;font-size:0.72rem">+ Food</button>
-      <button id="bi" style="background:#334155;color:#10b981;border:0;padding:6px 7px;border-radius:6px;font-size:0.72rem;font-weight:bold">Info</button>
-      <button id="bh" style="background:#334155;color:#fff;border:0;padding:6px 7px;border-radius:6px;font-size:0.72rem">Log</button>
-      <button id="bs" style="background:#334155;color:#fff;border:0;padding:6px 7px;border-radius:6px;font-size:0.72rem">Share</button>
-      <button id="br" style="background:#334155;color:#fff;border:0;padding:6px 7px;border-radius:6px;font-size:0.72rem">Reset</button>
+  <h2 style="margin:0 0 12px;display:flex;justify-content:space-between;align-items:center">
+    <span style="font-size:1.05rem">Macro Snap</span>
+    <div style="display:flex;gap:3px;flex-wrap:wrap">
+      <button id="bg" style="background:#334155;color:#fff;border:0;padding:6px 7px;border-radius:6px;font-size:0.7rem">Goals</button>
+      <button id="bp" style="background:#334155;color:#10b981;border:0;padding:6px 7px;border-radius:6px;font-size:0.7rem;font-weight:bold">Plan</button>
+      <button id="bf" style="background:#334155;color:#fff;border:0;padding:6px 7px;border-radius:6px;font-size:0.7rem">+ Food</button>
+      <button id="bi" style="background:#334155;color:#fff;border:0;padding:6px 7px;border-radius:6px;font-size:0.7rem">Info</button>
+      <button id="bh" style="background:#334155;color:#fff;border:0;padding:6px 7px;border-radius:6px;font-size:0.7rem">Log</button>
+      <button id="bs" style="background:#334155;color:#fff;border:0;padding:6px 7px;border-radius:6px;font-size:0.7rem">Share</button>
+      <button id="br" style="background:#7f1d1d;color:#fecaca;border:0;padding:6px 7px;border-radius:6px;font-size:0.7rem">Reset</button>
     </div>
   </h2>
-
-  <div id="pg" style="display:none;background:#1e293b;padding:10px;border-radius:8px;margin-bottom:10px">
-    <div style="display:flex;gap:6px;margin-bottom:6px">
-      <select id="sx" style="width:50%;padding:8px;background:#0f172a;color:#fff;border:1px solid #334155"><option value="m">Male</option><option value="f">Female</option></select>
-      <input id="ag" type="number" placeholder="Age" style="width:50%;padding:8px;background:#0f172a;color:#fff;border:1px solid #334155">
-    </div>
-    <div style="display:flex;gap:6px;margin-bottom:6px">
-      <input id="ht" type="number" placeholder="Height cm" style="width:50%;padding:8px;background:#0f172a;color:#fff;border:1px solid #334155">
-      <input id="wt" type="number" placeholder="Weight kg" style="width:50%;padding:8px;background:#0f172a;color:#fff;border:1px solid #334155">
-    </div>
-    <div style="display:flex;gap:6px;margin-bottom:6px">
-      <select id="ac" style="width:50%;padding:8px;background:#0f172a;color:#fff;border:1px solid #334155">
-        <option value="1.2">Sedentary</option><option value="1.375">Light</option><option value="1.55" selected>Moderate</option><option value="1.725">Heavy</option>
-      </select>
-      <select id="gl" style="width:50%;padding:8px;background:#0f172a;color:#fff;border:1px solid #334155">
-        <option value="-500">Fat Loss</option><option value="0">Maintain</option><option value="300">Muscle Gain</option>
-      </select>
-    </div>
-    <button id="sg" style="width:100%;padding:9px;background:#10b981;color:#052e16;font-weight:bold;border:0;border-radius:6px">Save My Targets</button>
-  </div>
-
-  <div id="pf" style="display:none;background:#1e293b;padding:10px;border-radius:8px;margin-bottom:10px">
-    <input id="fn" placeholder="Food name" style="width:100%;padding:8px;margin-bottom:6px;background:#0f172a;color:#fff;border:1px solid #334155;box-sizing:border-box">
-    <select id="fu" style="width:100%;padding:8px;margin-bottom:6px;background:#0f172a;color:#fff;border:1px solid #334155"><option value="p">Per 1 Piece</option><option value="g">Per 100g</option></select>
-    <div style="display:flex;gap:6px;margin-bottom:6px">
-      <input id="fp" type="number" placeholder="Pro" style="width:33%;padding:8px;background:#0f172a;color:#fff;border:1px solid #334155">
-      <input id="fc" type="number" placeholder="Carb" style="width:33%;padding:8px;background:#0f172a;color:#fff;border:1px solid #334155">
-      <input id="ff" type="number" placeholder="Fat" style="width:33%;padding:8px;background:#0f172a;color:#fff;border:1px solid #334155">
-    </div>
-    <button id="sf" style="width:100%;padding:8px;background:#10b981;color:#052e16;font-weight:bold;border:0;border-radius:6px">Save Food</button>
-  </div>
-
-  <div id="pi" style="display:none;background:#1e293b;padding:10px;border-radius:8px;margin-bottom:10px">
-    <div style="font-size:0.82rem;font-weight:bold;margin-bottom:6px;color:#10b981">Food Nutrition & Health Guide</div>
-    <input id="is" placeholder="Search food (e.g. jowar, ragi, soya, egg)" style="width:100%;padding:8px;margin-bottom:8px;background:#0f172a;color:#fff;border:1px solid #334155;box-sizing:border-box">
-    <div id="il" style="max-height:200px;overflow-y:auto"></div>
-  </div>
-
-  <div id="ph" style="display:none;background:#1e293b;padding:10px;border-radius:8px;margin-bottom:10px">
-    <div style="font-size:0.82rem;font-weight:bold;margin-bottom:6px">7-Day Consistency & Weight Log</div>
-    <div id="stk" style="display:flex;gap:6px;margin-bottom:8px"></div>
-    <div style="display:flex;gap:6px;margin-bottom:8px">
-      <input id="mw" type="number" step="0.1" placeholder="Today's weight (kg)" style="width:55%;padding:8px;background:#0f172a;color:#fff;border:1px solid #334155">
-      <button id="svw" style="width:45%;padding:8px;background:#10b981;color:#052e16;font-weight:bold;border:0;border-radius:6px">Save Day + Wt</button>
-    </div>
-    <div id="hl" style="max-height:140px;overflow-y:auto"></div>
-  </div>
-
+  <div id="panels"></div>
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#1e293b;padding:10px;border-radius:8px;text-align:center;margin-bottom:8px">
     <div><b id="vc" style="color:#10b981">0</b><br><small id="lc">Kcal/1850</small></div>
     <div><b id="vp" style="color:#10b981">0g</b><br><small id="lp">Pro/130g</small></div>
     <div><b id="vk" style="color:#10b981">0g</b><br><small id="lk">Carb/195g</small></div>
     <div><b id="vf" style="color:#10b981">0g</b><br><small id="lf">Fat/60g</small></div>
   </div>
-
   <div id="tip" style="background:#1e293b;border-left:3px solid #10b981;padding:8px 10px;border-radius:6px;font-size:0.8rem;color:#cbd5e1;margin-bottom:10px"></div>
-
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
     <span style="font-size:0.78rem;color:#94a3b8">1-Tap Combos:</span>
     <button id="bc" style="background:#1e293b;color:#10b981;border:1px solid #334155;padding:4px 8px;border-radius:6px;font-size:0.74rem">+ Save Current Log as Combo</button>
   </div>
   <div id="cb" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"></div>
-
   <div id="qb" style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px"></div>
   <div id="ac-box" style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px"></div>
-
   <textarea id="in" rows="2" placeholder="Tap a quantity above or type: 2 jowar rotis, 6 egg whites, 1 tsp ghee" style="width:100%;padding:10px;border-radius:8px;background:#1e293b;color:#fff;border:1px solid #334155;box-sizing:border-box;font-size:1rem"></textarea>
   <button id="go" style="width:100%;margin-top:8px;padding:12px;background:#10b981;color:#052e16;font-weight:bold;border:0;border-radius:8px;font-size:1rem">Calculate & Log</button>
   <div id="st" style="color:#f59e0b;font-size:0.85rem;margin-top:6px"></div>
   <div id="ls" style="margin-top:8px"></div>
 </div>
+<script src="foods.js"></script>
 <script src="app.js"></script>
 </body>
