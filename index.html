@@ -1,164 +1,60 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0f172a">
-  <title>Macro Snap</title>
-  <link rel="manifest" href="manifest.json">
-</head>
-<body style="margin:0;background:#0f172a;color:#f8fafc;font-family:sans-serif;">
-<div style="padding:16px;max-width:480px;margin:auto;">
-  <h2 style="margin-top:0;display:flex;justify-content:space-between;align-items:center;">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Macro Snap</title>
+<body style="margin:0;background:#0f172a;color:#f8fafc;font-family:sans-serif;padding:16px">
+<div style="max-width:480px;margin:auto">
+  <h2 style="margin:0 0 12px;display:flex;justify-content:space-between">
     <span>Macro Snap</span>
     <div>
-      <button type="button" id="goals-btn" style="background:#334155;color:#fff;border:none;padding:6px 10px;border-radius:6px;margin-right:4px;">Goals</button>
-      <button type="button" id="food-btn" style="background:#334155;color:#fff;border:none;padding:6px 10px;border-radius:6px;margin-right:4px;">+ Food</button>
-      <button type="button" id="reset-btn" style="background:#334155;color:#fff;border:none;padding:6px 10px;border-radius:6px;">Reset</button>
+      <button id="bg" style="background:#334155;color:#fff;border:0;padding:6px 10px;border-radius:6px">Goals</button>
+      <button id="bf" style="background:#334155;color:#fff;border:0;padding:6px 10px;border-radius:6px">+ Food</button>
+      <button id="br" style="background:#334155;color:#fff;border:0;padding:6px 10px;border-radius:6px">Reset</button>
     </div>
   </h2>
 
-  <div id="goals-box" style="display:none;background:#1e293b;padding:12px;border-radius:8px;margin-bottom:10px;border:1px solid #334155;">
-    <div style="font-weight:bold;margin-bottom:8px;font-size:0.9rem;">Personalize Daily Targets</div>
-    <div style="display:flex;gap:6px;margin-bottom:6px;">
-      <select id="p-gender" style="width:50%;padding:8px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;">
-        <option value="male">Male</option>
-        <option value="female">Female</option>
-      </select>
-      <input id="p-age" type="number" placeholder="Age (yrs)" style="width:50%;padding:8px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;box-sizing:border-box;">
+  <div id="pg" style="display:none;background:#1e293b;padding:10px;border-radius:8px;margin-bottom:10px">
+    <div style="display:flex;gap:6px;margin-bottom:6px">
+      <select id="sx" style="width:50%;padding:8px;background:#0f172a;color:#fff;border:1px solid #334155"><option value="m">Male</option><option value="f">Female</option></select>
+      <input id="ag" type="number" placeholder="Age" style="width:50%;padding:8px;background:#0f172a;color:#fff;border:1px solid #334155">
     </div>
-    <div style="display:flex;gap:6px;margin-bottom:6px;">
-      <input id="p-height" type="number" placeholder="Height (cm)" style="width:50%;padding:8px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;box-sizing:border-box;">
-      <input id="p-weight" type="number" step="0.1" placeholder="Weight (kg)" style="width:50%;padding:8px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;box-sizing:border-box;">
+    <div style="display:flex;gap:6px;margin-bottom:6px">
+      <input id="ht" type="number" placeholder="Height cm" style="width:50%;padding:8px;background:#0f172a;color:#fff;border:1px solid #334155">
+      <input id="wt" type="number" placeholder="Weight kg" style="width:50%;padding:8px;background:#0f172a;color:#fff;border:1px solid #334155">
     </div>
-    <div style="display:flex;gap:6px;margin-bottom:8px;">
-      <select id="p-act" style="width:50%;padding:8px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;">
-        <option value="1.2">Sedentary</option>
-        <option value="1.375">Light (1-3d/wk)</option>
-        <option value="1.55" selected>Moderate (3-5d/wk)</option>
-        <option value="1.725">Heavy (6-7d/wk)</option>
+    <div style="display:flex;gap:6px;margin-bottom:6px">
+      <select id="ac" style="width:50%;padding:8px;background:#0f172a;color:#fff;border:1px solid #334155">
+        <option value="1.2">Sedentary</option><option value="1.375">Light</option><option value="1.55" selected>Moderate</option><option value="1.725">Heavy</option>
       </select>
-      <select id="p-goal" style="width:50%;padding:8px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;">
-        <option value="loss">Fat Loss (-500)</option>
-        <option value="maintain">Maintain</option>
-        <option value="gain">Muscle Gain (+300)</option>
+      <select id="gl" style="width:50%;padding:8px;background:#0f172a;color:#fff;border:1px solid #334155">
+        <option value="-500">Fat Loss</option><option value="0">Maintain</option><option value="300">Muscle Gain</option>
       </select>
     </div>
-    <button type="button" id="calc-goals" style="width:100%;padding:9px;background:#10b981;color:#052e16;font-weight:bold;border:none;border-radius:6px;">Save My Targets</button>
+    <button id="sg" style="width:100%;padding:9px;background:#10b981;color:#052e16;font-weight:bold;border:0;border-radius:6px">Save My Targets</button>
   </div>
 
-  <div id="custom-box" style="display:none;background:#1e293b;padding:10px;border-radius:8px;margin-bottom:10px;border:1px solid #334155;">
-    <input id="c-name" placeholder="Food name (e.g. ragi)" style="width:100%;padding:8px;margin-bottom:6px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;box-sizing:border-box;">
-    <select id="c-unit" style="width:100%;padding:8px;margin-bottom:6px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;">
-      <option value="piece">Per 1 Piece / Serving</option>
-      <option value="100g">Per 100g / 100ml</option>
-    </select>
-    <div style="display:flex;gap:6px;margin-bottom:6px;">
-      <input id="c-p" type="number" step="0.1" placeholder="Protein" style="width:33%;padding:8px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;">
-      <input id="c-c" type="number" step="0.1" placeholder="Carbs" style="width:33%;padding:8px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;">
-      <input id="c-f" type="number" step="0.1" placeholder="Fat" style="width:33%;padding:8px;border-radius:6px;border:1px solid #334155;background:#0f172a;color:#fff;">
+  <div id="pf" style="display:none;background:#1e293b;padding:10px;border-radius:8px;margin-bottom:10px">
+    <input id="fn" placeholder="Food name" style="width:100%;padding:8px;margin-bottom:6px;background:#0f172a;color:#fff;border:1px solid #334155;box-sizing:border-box">
+    <select id="fu" style="width:100%;padding:8px;margin-bottom:6px;background:#0f172a;color:#fff;border:1px solid #334155"><option value="p">Per 1 Piece</option><option value="g">Per 100g</option></select>
+    <div style="display:flex;gap:6px;margin-bottom:6px">
+      <input id="fp" type="number" placeholder="Pro" style="width:33%;padding:8px;background:#0f172a;color:#fff;border:1px solid #334155">
+      <input id="fc" type="number" placeholder="Carb" style="width:33%;padding:8px;background:#0f172a;color:#fff;border:1px solid #334155">
+      <input id="ff" type="number" placeholder="Fat" style="width:33%;padding:8px;background:#0f172a;color:#fff;border:1px solid #334155">
     </div>
-    <button type="button" id="save-food" style="width:100%;padding:8px;background:#10b981;color:#052e16;font-weight:bold;border:none;border-radius:6px;">Save Custom Food</button>
+    <button id="sf" style="width:100%;padding:8px;background:#10b981;color:#052e16;font-weight:bold;border:0;border-radius:6px">Save Food</button>
   </div>
 
-  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#1e293b;padding:12px;border-radius:10px;text-align:center;margin-bottom:12px;">
-    <div><div id="t-cal" style="font-weight:bold;color:#10b981;font-size:1.1rem;">0</div><small id="lbl-cal">Kcal / 1850</small></div>
-    <div><div id="t-pro" style="font-weight:bold;color:#10b981;font-size:1.1rem;">0g</div><small id="lbl-pro">Pro / 130g</small></div>
-    <div><div id="t-carb" style="font-weight:bold;color:#10b981;font-size:1.1rem;">0g</div><small id="lbl-carb">Carb / 195g</small></div>
-    <div><div id="t-fat" style="font-weight:bold;color:#10b981;font-size:1.1rem;">0g</div><small id="lbl-fat">Fat / 60g</small></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:#1e293b;padding:10px;border-radius:8px;text-align:center;margin-bottom:10px">
+    <div><b id="vc" style="color:#10b981">0</b><br><small id="lc">Kcal/1850</small></div>
+    <div><b id="vp" style="color:#10b981">0g</b><br><small id="lp">Pro/130g</small></div>
+    <div><b id="vk" style="color:#10b981">0g</b><br><small id="lk">Carb/195g</small></div>
+    <div><b id="vf" style="color:#10b981">0g</b><br><small id="lf">Fat/60g</small></div>
   </div>
 
-  <textarea id="food-in" rows="3" placeholder="e.g., 6 eggs, 6 egg whites, 1.5 chapatis, 150g chicken breast" style="width:100%;padding:10px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#fff;box-sizing:border-box;font-size:1rem;"></textarea>
-  <button type="button" id="add-btn" style="width:100%;margin-top:8px;padding:12px;background:#10b981;color:#052e16;font-weight:bold;border:none;border-radius:8px;font-size:1rem;">Calculate & Log</button>
-  <div id="status" style="color:#f59e0b;font-size:0.85rem;margin-top:8px;min-height:18px;"></div>
-  <div id="list" style="margin-top:10px;"></div>
+  <textarea id="in" rows="2" placeholder="e.g. 6 eggs, 1.5 chapatis, 150g chicken breast" style="width:100%;padding:10px;border-radius:8px;background:#1e293b;color:#fff;border:1px solid #334155;box-sizing:border-box;font-size:1rem"></textarea>
+  <button id="go" style="width:100%;margin-top:8px;padding:12px;background:#10b981;color:#052e16;font-weight:bold;border:0;border-radius:8px;font-size:1rem">Calculate & Log</button>
+  <div id="st" style="color:#f59e0b;font-size:0.85rem;margin-top:6px"></div>
+  <div id="ls" style="margin-top:8px"></div>
 </div>
-
-<script>
-var DB = {
-  "egg white": { u: "p", cal: 17, p: 3.6, c: 0.2, f: 0.1 },
-  "whole egg": { u: "p", cal: 72, p: 6.3, c: 0.4, f: 5.0 },
-  "egg": { u: "p", cal: 72, p: 6.3, c: 0.4, f: 5.0 },
-  "roti": { u: "p", cal: 104, p: 3, c: 22, f: 0.4 },
-  "chapati": { u: "p", cal: 104, p: 3, c: 22, f: 0.4 },
-  "pea protein": { u: "p", cal: 120, p: 25, c: 2, f: 1.5 },
-  "whey": { u: "p", cal: 120, p: 24, c: 3, f: 1.5 },
-  "idli": { u: "p", cal: 58, p: 2, c: 12, f: 0.4 },
-  "dosa": { u: "p", cal: 168, p: 4, c: 29, f: 3.7 },
-  "dal": { u: "p", cal: 150, p: 8, c: 22, f: 3 },
-  "chaas": { u: "p", cal: 45, p: 2, c: 4, f: 2 },
-  "banana": { u: "p", cal: 105, p: 1.3, c: 27, f: 0.4 },
-  "chicken breast": { u: "g", cal: 165, p: 31, c: 0, f: 3.6 },
-  "paneer": { u: "g", cal: 265, p: 18, c: 3.5, f: 20 },
-  "soya chunks": { u: "g", cal: 345, p: 52, c: 33, f: 0.5 },
-  "rice": { u: "g", cal: 130, p: 2.7, c: 28, f: 0.3 },
-  "oats": { u: "g", cal: 389, p: 16.9, c: 66, f: 6.9 },
-  "curd": { u: "g", cal: 60, p: 3.1, c: 4.7, f: 3.3 },
-  "milk": { u: "g", cal: 62, p: 3.2, c: 4.8, f: 3.3 }
-};
-
-var items = [];
-var goals = { cal: 1850, p: 130, c: 195, f: 60 };
-try {
-  var sc = JSON.parse(localStorage.getItem("ms_custom") || "{}");
-  for (var k in sc) { DB[k] = sc[k]; }
-  items = JSON.parse(localStorage.getItem("ms_items") || "[]");
-  var sg = JSON.parse(localStorage.getItem("ms_goals") || "null");
-  if (sg && sg.cal) goals = sg;
-} catch (e) {}
-
-function getQty(str) {
-  var isG = /\d+(\.\d+)?\s*(g|gm|gms|gram|grams|ml)\b/.test(str);
-  if (/\bhalf\b|\b1\/2\b/.test(str)) return { q: 0.5, g: false };
-  var s = "", on = false;
-  for (var i = 0; i < str.length; i++) {
-    var ch = str.charAt(i);
-    if ((ch >= "0" && ch <= "9") || (ch === "." && on)) { s += ch; on = true; }
-    else if (on) break;
-  }
-  var n = parseFloat(s);
-  return { q: (!isNaN(n) && n > 0) ? n : 1, g: isG };
-}
-
-function render() {
-  try {
-    localStorage.setItem("ms_items", JSON.stringify(items));
-    localStorage.setItem("ms_goals", JSON.stringify(goals));
-  } catch (e) {}
-  document.getElementById("lbl-cal").textContent = "Kcal / " + goals.cal;
-  document.getElementById("lbl-pro").textContent = "Pro / " + goals.p + "g";
-  document.getElementById("lbl-carb").textContent = "Carb / " + goals.c + "g";
-  document.getElementById("lbl-fat").textContent = "Fat / " + goals.f + "g";
-  var cal = 0, p = 0, c = 0, f = 0;
-  var listEl = document.getElementById("list");
-  listEl.innerHTML = "";
-  items.forEach(function(it, idx) {
-    cal += it.cal; p += it.p; c += it.c; f += it.f;
-    var row = document.createElement("div");
-    row.style.cssText = "background:#1e293b;padding:10px;border-radius:8px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;";
-    row.innerHTML = '<div><strong style="text-transform:capitalize;">' + it.name + '</strong><div style="font-size:0.8rem;color:#94a3b8;">' + it.cal + ' kcal | P:' + it.p + 'g | C:' + it.c + 'g | F:' + it.f + 'g</div></div>';
-    var del = document.createElement("button");
-    del.type = "button";
-    del.textContent = "X";
-    del.style.cssText = "background:none;border:none;color:#ef4444;font-size:1rem;font-weight:bold;cursor:pointer;";
-    del.onclick = function() { items.splice(idx, 1); render(); };
-    row.appendChild(del);
-    listEl.appendChild(row);
-  });
-  document.getElementById("t-cal").textContent = Math.round(cal);
-  document.getElementById("t-pro").textContent = Math.round(p) + "g";
-  document.getElementById("t-carb").textContent = Math.round(c) + "g";
-  document.getElementById("t-fat").textContent = Math.round(f) + "g";
-}
-
-document.getElementById("add-btn").onclick = function() {
-  var st = document.getElementById("status");
-  st.textContent = "";
-  var inp = document.getElementById("food-in");
-  var raw = inp.value.trim().toLowerCase();
-  if (!raw) { st.textContent = "Type a food first."; return; }
-  var keys = Object.keys(DB).sort(function(a, b) { return b.length - a.length; });
-  var parts = raw.split(/,|\band\b|\+|&/);
-  var found = 0;
-  parts.forEach(function(part) {
-    var clean = part.trim();
+<script src="app.js"></script>
+</body>
