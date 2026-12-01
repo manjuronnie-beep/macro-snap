@@ -56,12 +56,13 @@ window.addEventListener("devicemotion", function(e) {
   var a = e.accelerationIncludingGravity;
   var mag = Math.sqrt(a.x*a.x + a.y*a.y + a.z*a.z);
   var now = Date.now();
-  if (mag > 13.5 && (now - lastStep) > 420) {
+  if (mag > 16.8 && (now - lastStep) > 500) {
     lastStep = now;
     steps++;
     drawSteps();
   }
 });
+
 
 var woHead = document.createElement("div");
 woHead.style.cssText = "display:flex;justify-content:space-between;" +
