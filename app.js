@@ -17,7 +17,8 @@ var DB = {
   "sambar":{u:"p",c:110,p:4,k:16,f:3},
   "poha":{u:"p",c:250,p:4,k:45,f:6},
   "upma":{u:"p",c:210,p:5,k:34,f:6},
-  "chaas":{u:"p",c:45,p:2,k:4,f:2},
+  "chaas":{u:"p",c:60,p:3.1,k:4.7,f:3.3},
+  
   "banana":{u:"p",c:105,p:1.3,k:27,f:0.4},
   "ghee":{u:"p",c:45,p:0,k:0,f:5},
   "oil":{u:"p",c:40,p:0,k:0,f:4.5},
@@ -28,7 +29,8 @@ var DB = {
   "rice":{u:"g",c:130,p:2.7,k:28,f:0.3},
   "oats":{u:"g",c:389,p:16.9,k:66,f:6.9},
   "curd":{u:"g",c:60,p:3.1,k:4.7,f:3.3},
-  "milk":{u:"g",c:62,p:3.2,k:4.8,f:3.3}
+  "skimmed milk powder":{u:"g",c:358,p:35,k:52,f:1},
+  
 };
 var items=[], goals={c:1850,p:130,k:195,f:60}, combos=[];
 try {
