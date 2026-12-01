@@ -174,3 +174,8 @@ function drawWorkout() {
 woSel.onchange = drawWorkout;
 drawSteps();
 drawWorkout();
+var gb = document.createElement("a");
+gb.href = "manual.html"; gb.textContent = "Guide";
+gb.style.cssText = "background:#1c2026;color:#e6c78c;border:1px solid " +
+  "#333842;border-radius:99px;padding:6px 11px;font-size:0.74rem;text-decoration:none";
+document.querySelector("h2 div").appendChild(gb);
