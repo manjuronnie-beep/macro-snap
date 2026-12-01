@@ -101,3 +101,42 @@ impB.onclick = function() {
 };
 bakRow.appendChild(expB); bakRow.appendChild(impB);
 ph.appendChild(bakRow);
+var tipBox = document.getElementById("tip");
+var gapDraw = draw;
+draw = function() {
+  gapDraw();
+  var c = +document.getElementById("vc").textContent || 0;
+  var p = parseFloat(document.getElementById("vp").textContent) || 0;
+  var rc = Math.round(goals.c - c);
+  var rp = Math.round(goals.p - p);
+  tipBox.innerHTML = "";
+  var msg = document.createElement("div");
+  msg.style.cssText = "display:flex;justify-content:space-between;" +
+    "align-items:center;gap:8px;font-size:0.78rem";
+  var sug = "", label = "";
+  if (rc <= 80 && rp <= 5) {
+    label = "Daily targets complete! (" + Math.max(0, rc) + " kcal left)";
+  } else if (rp > 10) {
+    var ew = Math.min(8, Math.ceil(rp / 3.6));
+    var rt = Math.max(0, Math.min(3, Math.floor((rc - ew * 17) / 115)));
+    sug = ew + " egg white" + (rt > 0 ? ", " + rt + " jowar roti" : "");
+    label = "Gap: " + rp + "g P & " + rc + " kcal → Try " + sug;
+  } else {
+    var r2 = Math.max(1, Math.min(3, Math.round(rc / 160)));
+    sug = r2 + " jowar roti, 1 tsp ghee";
+    label = "Protein hit! Fill " + rc + " kcal → Try " + sug;
+  }
+  var sp = document.createElement("span");
+  sp.textContent = label;
+  msg.appendChild(sp);
+  if (sug) {
+    var b = document.createElement("button");
+    b.textContent = "+ Add";
+    b.style.cssText = "background:#233330;color:#a7dfd4;border:1px solid " +
+      "#354f4a;border-radius:99px;padding:4px 10px;font-size:0.72rem;white-space:nowrap";
+    b.onclick = function() { logText(sug); draw(); };
+    msg.appendChild(b);
+  }
+  tipBox.appendChild(msg);
+};
+draw();
