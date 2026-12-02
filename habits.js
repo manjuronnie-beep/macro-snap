@@ -1,4 +1,8 @@
 var extraFoods = {
+   "milk": {u:"g", c:62, p:3.2, k:4.8, f:3.3},
+  "cow milk": {u:"g", c:62, p:3.2, k:4.8, f:3.3},
+  "buffalo milk": {u:"g", c:97, p:3.7, k:5.2, f:6.9},
+  
   "masala dosa": {u:"p", c:385, p:6.5, k:58, f:14},
   "puri bhaji": {u:"p", c:420, p:7, k:54, f:19},
   "chicken biryani": {u:"g", c:165, p:11, k:20, f:4.5},
