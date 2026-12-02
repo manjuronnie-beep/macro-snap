@@ -140,3 +140,45 @@ draw = function() {
   tipBox.appendChild(msg);
 };
 draw();
+var qb = document.getElementById("qb");
+if (qb && !qb.innerHTML) {
+  ["0.5 ","1 ","2 ","30g ","50g ","100g ","150g "].forEach(function(q) {
+    var b = document.createElement("button");
+    b.textContent = q.trim();
+    b.style.cssText = "background:#191c22;color:#b8b4aa;border:1px solid " +
+      "#333842;border-radius:99px;padding:4px 9px;font-size:0.72rem";
+    b.onclick = function() {
+      var bx = document.getElementById("in"), v = bx.value;
+      bx.value = v + (v && !/[\s,]$/.test(v) ? ", " : "") + q;
+      bx.focus();
+    };
+    qb.appendChild(b);
+  });
+}
+
+var inBox = document.getElementById("in");
+var acBox = document.getElementById("ac-box");
+inBox.oninput = function() {
+  acBox.innerHTML = "";
+  var seg = this.value.toLowerCase().split(/,|\band\b|\+|&/).pop();
+  var q = seg.trim().replace(/^[\d.\s]+(g|gm|ml)?\s*/i, "");
+  if (q.length < 2) return;
+  var matches = Object.keys(DB).filter(function(k) {
+    return k.indexOf(q) !== -1;
+  }).sort(function(a, b) {
+    return (a.indexOf(q) === 0 ? -1 : 1) - (b.indexOf(q) === 0 ? -1 : 1);
+  }).slice(0, 6);
+  matches.forEach(function(m) {
+    var p = document.createElement("button");
+    p.textContent = m;
+    p.style.cssText = "background:#233330;color:#a7dfd4;border:1px solid " +
+      "#354f4a;border-radius:99px;padding:5px 11px;font-size:0.74rem";
+    p.onclick = function() {
+      var v = inBox.value, i = v.toLowerCase().lastIndexOf(q);
+      if (i !== -1) inBox.value = v.slice(0, i) + m + ", ";
+      acBox.innerHTML = "";
+      inBox.focus();
+    };
+    acBox.appendChild(p);
+  });
+};
