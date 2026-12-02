@@ -1,4 +1,16 @@
 var extraFoods = {
+     "avalakki": {u:"p", c:250, p:4, k:45, f:6},
+  "churmuri": {u:"g", c:365, p:7.5, k:72, f:5},
+  "chivda": {u:"g", c:490, p:9, k:56, f:25},
+  "kabuli chana": {u:"g", c:164, p:8.9, k:27, f:2.6},
+  "green moong": {u:"g", c:105, p:7, k:19, f:0.4},
+  "toor dal": {u:"g", c:118, p:7.2, k:20, f:1.2},
+  "masoor dal": {u:"g", c:116, p:9, k:20, f:0.4},
+  "urad dal": {u:"g", c:115, p:7.8, k:19, f:0.6},
+  "sprouts": {u:"g", c:95, p:7.5, k:15, f:0.5},
+  "kala chana": {u:"g", c:164, p:8.9, k:27, f:2.6},
+  "rajma": {u:"g", c:140, p:8.7, k:25, f:0.5},
+   
    "milk": {u:"g", c:62, p:3.2, k:4.8, f:3.3},
   "cow milk": {u:"g", c:62, p:3.2, k:4.8, f:3.3},
   "buffalo milk": {u:"g", c:97, p:3.7, k:5.2, f:6.9},
