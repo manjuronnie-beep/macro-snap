@@ -140,18 +140,14 @@ draw = function() {
   tipBox.appendChild(msg);
 };
 draw();
-var inBox = document.getElementById("in");
-var acBox = document.getElementById("ac-box");
-if (!acBox) {
-  acBox = document.createElement("div");
-  acBox.id = "ac-box";
-  acBox.style.cssText = "display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px";
-  inBox.parentNode.insertBefore(acBox, inBox);
-}
+var tBox = document.getElementById("in") || document.querySelector("textarea");
+var sugBar = document.createElement("div");
+sugBar.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;margin:6px 0";
+tBox.parentNode.insertBefore(sugBar, tBox);
 
-inBox.addEventListener("input", function() {
-  acBox.innerHTML = "";
-  var seg = this.value.toLowerCase().split(/,|\band\b|\+|&/).pop();
+function runAuto() {
+  sugBar.innerHTML = "";
+  var seg = tBox.value.toLowerCase().split(/,|\band\b|\+|&/).pop();
   var q = seg.trim().replace(/^[\d.\s]+(g|gm|gms|ml)?\s*/i, "");
   if (q.length < 2) return;
   Object.keys(DB).filter(function(k) {
@@ -160,16 +156,69 @@ inBox.addEventListener("input", function() {
     return (a.indexOf(q) === 0 ? -1 : 1) - (b.indexOf(q) === 0 ? -1 : 1);
   }).slice(0, 6).forEach(function(m) {
     var p = document.createElement("button");
-    p.type = "button";
-    p.textContent = m;
+    p.type = "button"; p.textContent = m;
     p.style.cssText = "background:#233330;color:#a7dfd4;border:1px solid " +
-      "#354f4a;border-radius:99px;padding:5px 11px;font-size:0.74rem";
+      "#354f4a;border-radius:99px;padding:5px 11px;font-size:0.75rem";
     p.onclick = function() {
-      var v = inBox.value, i = v.toLowerCase().lastIndexOf(q);
-      if (i !== -1) inBox.value = v.slice(0, i) + m + ", ";
-      acBox.innerHTML = "";
-      inBox.focus();
+      var v = tBox.value, i = v.toLowerCase().lastIndexOf(q);
+      if (i !== -1) tBox.value = v.slice(0, i) + m + ", ";
+      sugBar.innerHTML = ""; tBox.focus();
     };
-    acBox.appendChild(p);
+    sugBar.appendChild(p);
   });
+}
+tBox.addEventListener("input", runAuto);
+tBox.addEventListener("keyup", runAuto);
+var cvBox = document.createElement("div");
+cvBox.style.cssText = "display:none;background:#191c22;border:1px solid " +
+  "#2c313a;border-radius:18px;padding:12px;margin-bottom:10px";
+document.getElementById("panels").appendChild(cvBox);
+
+var cvBtn = document.createElement("button");
+cvBtn.textContent = "ml→g";
+cvBtn.style.cssText = "background:#1c2026;color:#9cd5c9;border:1px solid " +
+  "#333842;border-radius:99px;padding:6px 10px;font-size:0.74rem";
+cvBtn.onclick = function() {
+  cvBox.style.display = cvBox.style.display === "none" ? "block" : "none";
+};
+document.querySelector("h2 div").appendChild(cvBtn);
+
+var DENS = [
+  ["milk", 1.03, "Milk (1.03 g/ml)"],
+  ["curd", 1.04, "Curd / Dahi (1.04 g/ml)"],
+  ["ghee", 0.91, "Ghee (0.91 g/ml)"],
+  ["oil", 0.92, "Cooking Oil (0.92 g/ml)"],
+  ["honey", 1.42, "Honey (1.42 g/ml)"],
+  ["skimmed milk powder", 0.56, "Skimmed Milk Powder (0.56 g/ml)"],
+  ["oats", 0.42, "Rolled Oats (0.42 g/ml)"],
+  ["rice", 0.85, "Uncooked Rice (0.85 g/ml)"],
+  ["whey", 0.45, "Whey / Pea Protein (0.45 g/ml)"]
+];
+cvBox.innerHTML = '<b style="color:#e6c78c;font-size:0.86rem">ml to Grams Converter</b>' +
+  '<div style="display:flex;gap:6px;margin:8px 0">' +
+  '<input id="cv-ml" type="number" placeholder="ml" style="width:32%;padding:8px">' +
+  '<select id="cv-it" style="width:68%;padding:8px"></select></div>' +
+  '<div style="display:flex;justify-content:space-between;align-items:center">' +
+  '<b id="cv-res" style="color:#9cd5c9;font-size:0.86rem">0 ml = 0g</b>' +
+  '<button id="cv-log" style="background:#233330;color:#a7dfd4;border:1px solid ' +
+  '#354f4a;border-radius:99px;padding:6px 12px;font-size:0.74rem">+ Log Grams</button></div>';
+
+var cvSel = document.getElementById("cv-it");
+DENS.forEach(function(d) {
+  var op = document.createElement("option");
+  op.value = d.join("|"); op.textContent = d.pop();
+  cvSel.appendChild(op);
 });
+function calcCv() {
+  var ml = +document.getElementById("cv-ml").value || 0;
+  var p = cvSel.value.split("|"), gm = Math.round(ml * (+p.pop()));
+  document.getElementById("cv-res").textContent = ml + " ml = " + gm + "g (" + p.pop() + ")";
+  return {gm: gm, key: cvSel.value.split("|").shift()};
+}
+document.getElementById("cv-ml").oninput = calcCv;
+cvSel.onchange = calcCv;
+document.getElementById("cv-log").onclick = function() {
+  var r = calcCv();
+  if (r.gm > 0) { logText(r.gm + "g " + r.key); draw(); cvBox.style.display = "none"; }
+};
+
