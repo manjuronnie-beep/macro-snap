@@ -1,7 +1,6 @@
 var h2 = document.querySelector("h2");
 var topBtns = h2.querySelector("div");
-topBtns.id = "dock-bar";
-document.querySelector('div[style*="max-width:480px"]').appendChild(topBtns);
+topBtns.id = "mid-bar";
 
 var coachBtn = Array.from(topBtns.querySelectorAll("button"))
   .find(function(b) { return b.textContent === "Coach"; });
@@ -17,27 +16,24 @@ hero.insertBefore(leftCol, hero.firstChild);
 
 ["bg", "bp", "bf"].forEach(function(id) {
   var b = document.getElementById(id);
-  if (b) {
-    b.className = "hero-pill";
-    leftCol.appendChild(b);
-  }
+  if (b) { b.className = "hero-pill"; leftCol.appendChild(b); }
 });
+
 var macroRow = document.createElement("div");
 macroRow.id = "macro-strip";
 hero.parentNode.insertBefore(macroRow, hero.nextSibling);
-
 Array.from(hero.children).forEach(function(el) {
   if (el.id !== "hero-left" && el.id !== "cal-ring") {
     macroRow.appendChild(el);
   }
 });
+macroRow.parentNode.insertBefore(topBtns, macroRow.nextSibling);
 
-var gap = document.getElementById("tip");
 var inp = document.getElementById("in");
 var go = document.getElementById("go");
 if (inp && go) {
   inp.rows = 1;
-  inp.placeholder = "Type food (e.g., 2 jowar roti, 6 egg white)...";
+  inp.placeholder = "Type food (e.g. 2 jowar roti, 6 egg white)...";
   var bar = document.createElement("div");
   bar.id = "input-bar";
   inp.parentNode.insertBefore(bar, inp);
