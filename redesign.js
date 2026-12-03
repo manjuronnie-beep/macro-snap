@@ -130,5 +130,15 @@ draw = function() {
   document.getElementById("gm-pct").textContent = pct + "%";
   document.getElementById("gm-bar").style.width = pct + "%";
   document.getElementById("gm-tgt").textContent = goals.c;
+  var rt = document.getElementById("ring-txt");
+  if (rt) rt.innerHTML = "<b>" + (c > 0 ? c : goals.c) +
+    "</b><span style='display:block;font-size:0.68rem;color:#94a3b8'>Calories</span>";
+  var ls = document.getElementById("ls");
+  if (ls && !items.length) {
+    ls.innerHTML = "<div style='background:#191c22;border:1px solid #2c313a;" +
+      "border-radius:14px;padding:12px;text-align:center;color:#94a3b8;" +
+      "font-size:0.76rem'>No meals logged yet — type above or tap + Add</div>";
+  }
 };
 draw();
+
