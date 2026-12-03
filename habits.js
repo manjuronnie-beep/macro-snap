@@ -1,4 +1,12 @@
 var extraFoods = {
+       "toor dal fry": {u:"p", c:222, p:10.5, k:28.5, f:7.2},
+  "dal fry": {u:"p", c:222, p:10.5, k:28.5, f:7.2},
+  "moong dal fry": {u:"p", c:207, p:10.8, k:27.8, f:5.7},
+  "kabuli chana masala": {u:"p", c:278, p:12.8, k:36.0, f:9.3},
+  "chana masala": {u:"p", c:278, p:12.8, k:36.0, f:9.3},
+  "kala chana masala": {u:"p", c:267, p:12.9, k:35.3, f:8.3},
+  "rajma masala": {u:"p", c:252, p:12.3, k:33.8, f:7.5},
+     
      "avalakki": {u:"p", c:250, p:4, k:45, f:6},
   "churmuri": {u:"g", c:365, p:7.5, k:72, f:5},
   "chivda": {u:"g", c:490, p:9, k:56, f:25},
