@@ -73,9 +73,10 @@ if (inp && go) {
   go.textContent = "➤";
   bar.appendChild(go);
 }
-var cards = wrap.querySelectorAll('div[style*="border-radius:20px"]');
-var fitCard = cards[cards.length - 2];
-var habCard = cards[cards.length - 1];
+var allDivs = Array.from(wrap.children);
+var fitCard = allDivs.find(function(d) { return d.textContent.indexOf("Daily Steps") !== -1; });
+var habCard = allDivs.find(function(d) { return d.textContent.indexOf("Daily Hydration") !== -1; });
+
 var drawers = [];
 
 if (fitCard && habCard) {
