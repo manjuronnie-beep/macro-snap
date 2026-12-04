@@ -47,3 +47,4 @@ h2 span { font-size: 1rem !important; opacity: 0.7; }
 #macro-strip, #mid-row, #input-bar { margin-bottom: 8px !important; }
 #tile-grid { margin: 12px 0 !important; gap: 8px !important; }
 .hab-tile { padding: 15px 4px !important; }
+h2 span { visibility: hidden !important; }
