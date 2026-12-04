@@ -37,8 +37,11 @@ h2 span { font-size: 1.2rem !important; font-weight: 700 !important; color: #f5f
 .hab-tile { background: #191c22; border: 1px solid #2c313a; border-radius: 14px; padding: 12px 4px; display: flex; flex-direction: column; align-items: center; gap: 5px; color: #edeae4; }
 .hab-tile span { font-size: 1.25rem; }
 .hab-tile small { font-size: 0.66rem; color: #cbd5e1; }
-#bot-dock { position: fixed; bottom: 0; left: 0; right: 0; background: #101215; border-top: 1px solid #22262e; display: flex !important; justify-content: space-around; padding: 7px 10px calc(7px + env(safe-area-inset-bottom, 0px)); z-index: 99; }
-#bot-dock button, #bot-dock a { background: none !important; border: 0 !important; color: #94a3b8 !important; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 0.66rem !important; text-decoration: none; }
+#bot-dock { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 0; }
+#bot-dock button, #bot-dock a { background: #191c22 !important; border: 1px solid #2c313a !important; border-radius: 14px !important; padding: 13px 6px !important; color: #edeae4 !important; display: flex; flex-direction: column; align-items: center; gap: 5px; font-size: 0.74rem !important; font-weight: 600 !important; text-decoration: none; }
+#bot-dock span { font-size: 1.25rem !important; }
+#br span { color: #f87171 !important; }
+
 #panels > div { background: #191c22 !important; border: 1px solid #354f4a !important; border-radius: 16px !important; }
 body { padding-top: 8px !important; }
 h2 { margin: 0 0 8px !important; padding: 0 !important; }
