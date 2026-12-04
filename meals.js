@@ -4,13 +4,13 @@ var hr = new Date().getHours();
 var curMeal = hr < 8 ? "Pre-Workout" : hr < 11 ? "Breakfast" :
   hr < 15 ? "Lunch" : hr < 19 ? "Snacks" : "Dinner";
 var showDrop = false;
-
 var mBar = document.createElement("div");
 mBar.style.cssText = "display:flex;gap:5px;flex-wrap:wrap;" +
   "margin:8px 0 6px";
-var goBtn = document.getElementById("go");
-var barParent = goBtn.parentNode;
-barParent.parentNode.insertBefore(mBar, barParent.nextSibling);
+var anchor = document.getElementById("input-bar") || document.getElementById("go");
+anchor.parentNode.insertBefore(mBar, anchor.nextSibling);
+var lsBox = document.getElementById("ls");
+if (lsBox) mBar.parentNode.insertBefore(lsBox, mBar.nextSibling);
 
 var oldLog = logText;
 logText = function(raw) {
