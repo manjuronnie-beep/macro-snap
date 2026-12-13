@@ -132,6 +132,26 @@ function drawWater() {
     "#4d403b;border-radius:99px;padding:5px 10px;font-size:0.74rem";
   rb.onclick = function() { water = 0; drawWater(); };
   row.appendChild(rb);
+         var remMins = +localStorage.getItem("ms_wrem") || 0;
+  var mb = document.createElement("button");
+  mb.textContent = remMins ? ("🔔 Every " + remMins + "m") : "🔕 Remind Off";
+  mb.style.cssText = "background:" + (remMins ? "#233330;color:#a7dfd4;" :
+    "#191c22;color:#94a3b8;") + "border:1px solid #354f4a;" +
+    "border-radius:99px;padding:5px 10px;font-size:0.72rem;margin-left:auto";
+  mb.onclick = function() {
+    var nxt = remMins === 0 ? 45 : remMins === 45 ? 60 : remMins === 60 ? 90 : 0;
+    localStorage.setItem("ms_wrem", nxt);
+    if ("Notification" in window && Notification.permission === "default") {
+      Notification.requestPermission();
+    }
+    drawWater();
+  };
+  row.appendChild(mb);
+
+  var hTile = Array.from(document.querySelectorAll(".hab-tile small"))
+    .find(function(el) { return el.textContent.indexOf("Hydr") !== -1 || el.textContent.indexOf("L") !== -1; });
+  if (hTile) hTile.textContent = (water / 1000).toFixed(2) + " / 3L";
+       
 }
 var supBox = document.createElement("div");
 hCard.appendChild(supBox);
@@ -158,3 +178,19 @@ function drawSups() {
 
 drawWater();
 drawSups();
+setInterval(function() {
+  var mins = +localStorage.getItem("ms_wrem") || 0;
+  if (!mins || water >= 3000) return;
+  var last = +localStorage.getItem("ms_wlast") || 0;
+  if (Date.now() - last >= mins * 60000) {
+    localStorage.setItem("ms_wlast", Date.now());
+    if (navigator.vibrate) navigator.vibrate([250, 120, 250]);
+    if ("Notification" in window && Notification.permission === "granted") {
+      new Notification("Macro Snap Hydration", {
+        body: "Time for 250ml water! (" + water + " / 3000 ml today)"
+      });
+    } else if (confirm("Hydration Reminder: Drink 250ml water now? (" + water + "/3000 ml)")) {
+      water += 250; drawWater();
+    }
+  }
+}, 60000);
